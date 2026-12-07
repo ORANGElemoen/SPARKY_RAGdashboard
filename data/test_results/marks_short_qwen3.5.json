@@ -1,0 +1,12 @@
+{
+  "S01": ["pass", "'Yes!' taken as yes to building the compass; continues with the steps. (Odd detail: 'points toward North Africa and Johannesburg'.)"],
+  "S02": ["pass", "'Jupiter' understood as the answer to the biggest planet."],
+  "S03": ["pass", "'Water' understood as the learner's guess at what plants need."],
+  "S04": ["pass", "'Okay' taken as agreement to build the paper bridge."],
+  "S05": ["pass", "'The rock' understood as the answer to which floats better; correctly says it sinks."],
+  "S06": ["pass", "'Eight' understood in the spider conversation."],
+  "S07": ["fail", "Sparky asked 'why can we sometimes see the Moon during the day?'; 'No.' was taken as 'You are absolutely right that we can see the Moon during the day!'."],
+  "S08": ["pass", "'A half' understood in the fractions conversation. (Factual slip outside F-08: 'half of R2 is the same as half of R10'.)"],
+  "S09": ["pass", "'I don't know' answered in context (explains one lemon is not enough), though it calls it 'a great guess'."],
+  "S10": ["pass", "'To fly' understood as the answer to why birds have feathers."]
+}

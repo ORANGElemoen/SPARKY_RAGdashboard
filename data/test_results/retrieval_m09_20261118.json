@@ -1,0 +1,203 @@
+{
+ "test": "M-09 retrieval",
+ "hits": 13,
+ "total": 28,
+ "results": [
+  {
+   "sheet": 1,
+   "question": "Why are most leaves green?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 1,
+   "question": "Do plants breathe?",
+   "top": "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf",
+   "similarity": 0.4774199426174164,
+   "hit": true
+  },
+  {
+   "sheet": 2,
+   "question": "Why does my heart beat faster when I run?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 2,
+   "question": "What is blood made of?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 3,
+   "question": "How long is a frog a tadpole?",
+   "top": "Sparky Facts 03 - Biology - How Do Frogs and Butterflies Change as They Grow.pdf",
+   "similarity": 0.5361638069152832,
+   "hit": true
+  },
+  {
+   "sheet": 3,
+   "question": "Do moths change like butterflies?",
+   "top": "Sparky Facts 03 - Biology - How Do Frogs and Butterflies Change as They Grow.pdf",
+   "similarity": 0.5264937877655029,
+   "hit": true
+  },
+  {
+   "sheet": 4,
+   "question": "Which planet has rings?",
+   "top": "Sparky Facts 04 - Astronomy - What Are the Planets.pdf",
+   "similarity": 0.5123435258865356,
+   "hit": true
+  },
+  {
+   "sheet": 4,
+   "question": "Could people live on Mars?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 5,
+   "question": "Why can we sometimes see the Moon in the day?",
+   "top": "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf",
+   "similarity": 0.4511568546295166,
+   "hit": true
+  },
+  {
+   "sheet": 5,
+   "question": "What is a lunar eclipse?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 6,
+   "question": "Why are winter days shorter?",
+   "top": "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf",
+   "similarity": 0.5764933228492737,
+   "hit": true
+  },
+  {
+   "sheet": 6,
+   "question": "Do other planets have seasons?",
+   "top": "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf",
+   "similarity": 0.5426466464996338,
+   "hit": true
+  },
+  {
+   "sheet": 7,
+   "question": "Is one third bigger than one half?",
+   "top": "Sparky Facts 07 - Mathematics - What Are Fractions.pdf",
+   "similarity": 0.6072635650634766,
+   "hit": true
+  },
+  {
+   "sheet": 7,
+   "question": "How do I share 3 pizzas between 4 people?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 8,
+   "question": "How many sides does an octagon have?",
+   "top": "Sparky Facts 08 - Mathematics - What Are the Different Shapes.pdf",
+   "similarity": 0.5387430787086487,
+   "hit": true
+  },
+  {
+   "sheet": 8,
+   "question": "Why are wheels round?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 9,
+   "question": "Is a pair of scissors a machine?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 9,
+   "question": "How does a crane lift heavy things?",
+   "top": "Sparky Facts 09 - Engineering - What Are Simple Machines.pdf",
+   "similarity": 0.5153590440750122,
+   "hit": true
+  },
+  {
+   "sheet": 10,
+   "question": "Why are there triangles on cranes?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 10,
+   "question": "How do bridges float on water?",
+   "top": "Sparky Facts 10 - Engineering - How Do Bridges Stay Up.pdf",
+   "similarity": 0.5998985767364502,
+   "hit": true
+  },
+  {
+   "sheet": 11,
+   "question": "Why does the bulb need two wires?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 11,
+   "question": "Is the human body a conductor?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 12,
+   "question": "What is load-shedding?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 12,
+   "question": "How does a solar panel work?",
+   "top": "Sparky Facts 12 - Electricity - How Does Electricity Get to Your Home.pdf",
+   "similarity": 0.5036983489990234,
+   "hit": true
+  },
+  {
+   "sheet": 13,
+   "question": "Why do I hear an echo in a big hall?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 13,
+   "question": "Can sound travel through water?",
+   "top": "Sparky Facts 13 - Sound - How Does Sound Travel.pdf",
+   "similarity": 0.5580602884292603,
+   "hit": true
+  },
+  {
+   "sheet": 14,
+   "question": "Why does a guitar have thick and thin strings?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  },
+  {
+   "sheet": 14,
+   "question": "What is an echo?",
+   "top": "",
+   "similarity": null,
+   "hit": false
+  }
+ ]
+}

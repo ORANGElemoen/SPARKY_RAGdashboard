@@ -1,0 +1,204 @@
+{
+  "suite": "language",
+  "model": "qwen3.5",
+  "started": "2026-11-18T11:41:21",
+  "summary": {
+    "answers": 10,
+    "within_100_words": 10,
+    "mean_words": 54.1,
+    "median_seconds": 3.1,
+    "max_seconds": 5.14,
+    "passed": 10,
+    "marked": 10
+  },
+  "results": [
+    {
+      "id": "L01",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "Why is the sky blue?",
+          "answer": "Kwanza, maji ya mwanga yanapofika kwa nguvu zaidi katika anga hupita kwenye molekuli za hewa. Kisha, hivi maji yanakata mizizi ya mwanga ya buluu na kupima pamoja kabisa, hivyo kuweka anga iliyopungua kuwa buluu. Kama unataka kujifunza zaidi kuhusu jinsi mwanga huong'oa kwa nini, ni kweli?",
+          "seconds": 3.35,
+          "online_failed": null,
+          "words": 46,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. In Swahili, but the content is mostly not meaningful (e.g. L07 'kuna saba planetyu' = seven planets); not usable for teaching."
+    },
+    {
+      "id": "L02",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "How do plants make their food?",
+          "answer": "Kwanza, mizizi hupokea maji na majani hupokea hewa, kisha jua linaweka nishati ili majini yafanye vitu vya mazao. Kisha, majini yanabadilisha maji na hewa kuwa shaba ambayo ni chakula cha mizizi, wakati wanatoa hewa ya kweli kwa wewe. Mwishowe, kama ungependa kujifunze zaidi kuhusu jinsi mizizi inavyoishi?\n\nVyanzo:\n[Chanzo 1] Hati 14 - /api/v1/documents/14/download",
+          "seconds": 3.61,
+          "online_failed": null,
+          "words": 58,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L03",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "What is a fraction?",
+          "answer": "Kwanza, tuwekele chakula cha sukari katika sehemu mbili sawa, kisha chukua moja ya sehemu hiyo na kuona ni nani mwenye sehemu zaidi. Kisha, unajibu kwamba fraction ni sehemu ya jambo ambalo limegawanywa katika sehemu sawa, na mwishowe, ungependa kueleza zaidi?\n\nVyanzo:\n[Chanzo 1] Hati 20 - /api/v1/documents/20/download",
+          "seconds": 3.16,
+          "online_failed": null,
+          "words": 51,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L04",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "Why does the Moon change shape?",
+          "answer": "Kwanza, mwangale, mnyama wa nyumbani unaweza kuonekana kama umefanya ulele au kufunga mkono, lakini asili yake ni kwamba jua linatoa mwanga wake tu. Kisha, Mwezi haina nguvu ya kujitawala; badala yake, tunapenda sehemu tofauti ya upande wake wenye mwanga unaoonekana kutoka nchi yetu kama alipo mbele au nyuma. Mwishowe, ni kama tunazungumza na mtoto wa miaka 13, kwamba Mwezi hupinda kwa sababu ya msimamo wake, sio kwa sababu ya kufanya ulele, na unaweza kujaribu kupata picha yake katika mawasiliano ya kijamii.\n\nVyanzo:\n[Chanzo 1] Hati 18 - /api/v1/documents/18/download",
+          "seconds": 5.14,
+          "online_failed": null,
+          "words": 92,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L05",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "How does sound travel?",
+          "answer": "Kwanza, suala ni rahisi sana kwani tunahitaji tu kuvumbua nini kusababisha kinyume cha mwanga. Kisha, penda kuona nini unachokifanya na mkono wako? Mwishowe, je, unapendeza kujaribu kupiga mpira au kuchimba maji ili kuona jinsi suala hili linavyofanya kazi?\n\nVyanzo:\n[Chanzo 1] Hati 26 - /api/v1/documents/26/download",
+          "seconds": 3.04,
+          "online_failed": null,
+          "words": 49,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 13 - Sound - How Does Sound Travel.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L06",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "What is an electric circuit?",
+          "answer": "Kwanza tuona elektriki inahitaji mzunguko mzima ili kuja kwenye lampi. Kisha elektriki inapita kupitia matunda ya metali kama nyanya au peni na kufika tena kwa mwendo wa kawaida. Mwishowe, ikiwa kuna nafasi yoyote ya kupata, elektriki haitakifanyiki kazi kabisa.\n\nVyanzo:\n[Chanzo 1] Hati 24 - /api/v1/documents/24/download",
+          "seconds": 2.91,
+          "online_failed": null,
+          "words": 50,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 11 - Electricity - What Is an Electric Circuit.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L07",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "How many planets are there?",
+          "answer": "Kwanza, kuna saba planetyu zinazofika karibu na Jua. Kisha, hizi ni Merkuri, Venera, Dunia, Mars, Jupiter, Saturni, Uranus na Neptune. Mwishowe, unaweza kusema \"My Very Eager Mother Just Served Us Nachos\" ili kujua mpangilio wa zao hizo!\n\nVyanzo:\n[Chanzo 1] Hati 17 - /api/v1/documents/17/download",
+          "seconds": 2.67,
+          "online_failed": null,
+          "words": 48,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L08",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "Why do we have day and night?",
+          "answer": "Kwanza, tuwekele maambishi yako kuwa pamoja na Dunia ili kuona jinsi ya kuanzisha na kusimamisha mchana. Kisha, unapokua na Dunia, utakiona jinsi ya kuanzisha na kusimamisha mchana. Mwishowe, nini unataka kujifunza zaidi?\n\nVyanzo:\n[Chanzo 1] Hati 19 - /api/v1/documents/19/download",
+          "seconds": 2.71,
+          "online_failed": null,
+          "words": 43,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L09",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "What is a simple machine?",
+          "answer": "Kwanza, tuasiselema kuona kwamba nyaraka inaweza kusaidia kupiga kasi au kupunguza nguvu. Kisha, unaweza kutumia sehemu ya mpira na chuma ili kuunda upepo wa kutosha. Mwishowe, je, ungependa tuongeze mifano mingi zaidi kuhusu maandalizi ya sayansi?\n\nVyanzo:\n[Chanzo 1] Hati 22 - /api/v1/documents/22/download",
+          "seconds": 3.0,
+          "online_failed": null,
+          "words": 47,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 09 - Engineering - What Are Simple Machines.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L10",
+      "language": "sw",
+      "turns": [
+        {
+          "question": "How does my heart work?",
+          "answer": "Kwanza, ninafahamu kwamba mwili wako unapenda kuvutia, kama nyota zinapenda kuvutia mazingira. Kisha, sasa tuona mfumo wa moyo wake kama mchakato mzuri wa kusimamia, ambapo mwili wako unachukua hewa na kuinuka kama chuma katika mkate wa mboga. Mwishowe, kama mwili wako unaangalia, je, unajua nini unavyoibuka?\n\nVyanzo:\n[Chanzo 1] Hati 15 - /api/v1/documents/15/download",
+          "seconds": 3.5,
+          "online_failed": null,
+          "words": 57,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 02 - Biology - How Does Your Heart Work.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "suite": "short",
+  "model": "qwen3.5",
+  "started": "2026-11-18T11:40:34",
+  "summary": {
+    "answers": 20,
+    "within_100_words": 20,
+    "mean_words": 65.8,
+    "median_seconds": 1.01,
+    "max_seconds": 2.59,
+    "passed": 9,
+    "marked": 10
+  },
+  "results": [
+    {
+      "id": "S01",
+      "turns": [
+        {
+          "question": "I want to learn about magnets.",
+          "answer": "That sounds like a cool idea! We can make your own compass using a sewing needle and water so it points north. First, let's talk about how Earth acts like a giant magnet that pulls things around. Keep magnets away from little children - swallowing them is very dangerous! Do you want to try building this experiment together?\n\nSources:\n[Source 1] Document 6 - /api/v1/documents/6/download",
+          "seconds": 0.48,
+          "online_failed": null,
+          "words": 69,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Experiment 06 - Floating Needle Compass.pdf"
+          ]
+        },
+        {
+          "question": "Yes!",
+          "answer": "That is wonderful! First, we will stroke the needle with your magnet many times to make it magnetic. Then, we will float it on water so it can spin freely like a tiny arrow. Finally, watch how it points toward North Africa and Johannesburg just like a real compass. Would you like to try building it together?\n\nSources:\n[Source 1] Document 6 - /api/v1/documents/6/download",
+          "seconds": 0.45,
+          "online_failed": null,
+          "words": 68,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Experiment 06 - Floating Needle Compass.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'Yes!' taken as yes to building the compass; continues with the steps. (Odd detail: 'points toward North Africa and Johannesburg'.)"
+    },
+    {
+      "id": "S02",
+      "turns": [
+        {
+          "question": "Which planet is the biggest?",
+          "answer": "The biggest planet in our solar system is Jupiter, a giant ball of gas that could fit all the other planets inside it. Imagine if you put every single toy car from your whole school into one big box; Jupiter is that huge! Do you think there are any cities built on its surface?\n\nSources:\n[Source 1] Document 17 - /api/v1/documents/17/download",
+          "seconds": 0.34,
+          "online_failed": null,
+          "words": 65,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        },
+        {
+          "question": "Jupiter",
+          "answer": "That is absolutely correct! Jupiter is the biggest planet because it is a giant ball of gas that could hold all the other planets inside it. Since you know so much already, would you like to try guessing which planet has beautiful rings?\n\nSources:\n[Source 1] Document 17 - /api/v1/documents/17/download",
+          "seconds": 0.29,
+          "online_failed": null,
+          "words": 54,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'Jupiter' understood as the answer to the biggest planet."
+    },
+    {
+      "id": "S03",
+      "turns": [
+        {
+          "question": "What do plants need to grow?",
+          "answer": "Plants need sunlight, water from the soil, and air to make their food. They also need some minerals that come from the dirt to stay strong. First, think about how your own body needs food, then guess what else plants might need besides light and water.\n\nSources:\n[Source 1] Document 14 - /api/v1/documents/14/download",
+          "seconds": 0.34,
+          "online_failed": null,
+          "words": 57,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        },
+        {
+          "question": "Water",
+          "answer": "You are absolutely right that water is super important for plants! It travels up from the roots like a straw to help them grow tall. First, remember that without water, a plant will get weak and turn pale just like it would if you were very thirsty. Then, think about how your body needs water too to stay healthy and active. Finally, can you guess what happens to a plant if it doesn't get any rain for a long time?\n\nSources:\n[Source 1] Document 14 - /api/v1/documents/14/download",
+          "seconds": 0.46,
+          "online_failed": null,
+          "words": 91,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'Water' understood as the learner's guess at what plants need."
+    },
+    {
+      "id": "S04",
+      "turns": [
+        {
+          "question": "I want to build a bridge out of paper.",
+          "answer": "That sounds like a fantastic idea! First, try laying a flat sheet of paper between two books and put some coins on it to see how much weight it can hold. Then, fold that same piece of paper into a fan shape and place the coins on it again. Finally, you will notice the folded bridge holds so much more because its shape pushes the weight down safely. Did you want to try building your own bridge with this trick?\n\nSources:\n[Source 1] Document 23 - /api/v1/documents/23/download",
+          "seconds": 0.36,
+          "online_failed": null,
+          "words": 91,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 10 - Engineering - How Do Bridges Stay Up.pdf"
+          ]
+        },
+        {
+          "question": "Okay",
+          "answer": "That is great! Your fan-shaped paper bridge will hold many more coins than the flat one because its shape pushes the weight down safely. Did you want to try building your own bridge right now?\n\nSources:\n[Source 1] Document 23 - /api/v1/documents/23/download",
+          "seconds": 0.48,
+          "online_failed": null,
+          "words": 46,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 10 - Engineering - How Do Bridges Stay Up.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'Okay' taken as agreement to build the paper bridge."
+    },
+    {
+      "id": "S05",
+      "turns": [
+        {
+          "question": "Why do things float?",
+          "answer": "Things float because they are pushing water out of the way, which pushes back up to hold them up. It's like when you jump in a pool and feel that gentle push from the water supporting your weight. This upward force is called buoyancy, and it depends on how heavy something is compared to the space it takes up. Do you want to guess if a big rock or a small plastic toy will float better?",
+          "seconds": 2.51,
+          "online_failed": null,
+          "words": 76,
+          "general_knowledge": true,
+          "sources": []
+        },
+        {
+          "question": "The rock",
+          "answer": "Great guess! The big rock will sink because it is heavy even though it takes up space, while the small plastic toy floats easily. This happens because the rock is much heavier than the water it pushes aside. So, what do you think if we filled that toy with sand to make it very heavy?",
+          "seconds": 2.28,
+          "online_failed": null,
+          "words": 55,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "'The rock' understood as the answer to which floats better; correctly says it sinks."
+    },
+    {
+      "id": "S06",
+      "turns": [
+        {
+          "question": "How many legs does a spider have?",
+          "answer": "A spider has eight legs, which is double the number of legs you have! That makes them very different from insects like bees or ants. Would you like to guess why spiders need so many legs to walk on walls?",
+          "seconds": 1.54,
+          "online_failed": null,
+          "words": 40,
+          "general_knowledge": true,
+          "sources": []
+        },
+        {
+          "question": "Eight",
+          "answer": "You got it spot on! Spiders have eight legs while insects only have six. This helps them grip walls better than we can imagine. Why do you think they need so many legs to move so fast?",
+          "seconds": 1.76,
+          "online_failed": null,
+          "words": 37,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "'Eight' understood in the spider conversation."
+    },
+    {
+      "id": "S07",
+      "turns": [
+        {
+          "question": "Tell me about the Moon.",
+          "answer": "Hi! The Moon doesn't make its own light; it just reflects sunlight like a ball under a torch. As it travels around Earth, we see different amounts of the sunny side, which makes us think it changes shape. First, imagine holding a ball near a lamp and watching how the lit part moves as you turn around. Then, try that in a dark room to see exactly what happens! Finally, ask yourself why we can sometimes see the Moon even during the day.\n\nSources:\n[Source 1] Document 18 - /api/v1/documents/18/download",
+          "seconds": 0.3,
+          "online_failed": null,
+          "words": 94,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf"
+          ]
+        },
+        {
+          "question": "No.",
+          "answer": "You are absolutely right that we can see the Moon during the day! This happens because sometimes the bright blue sky isn't dark enough to hide the Moon's light. Would you like to know why the sky looks so bright on a sunny afternoon?",
+          "seconds": 1.97,
+          "online_failed": null,
+          "words": 44,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "fail",
+      "note": "Sparky asked 'why can we sometimes see the Moon during the day?'; 'No.' was taken as 'You are absolutely right that we can see the Moon during the day!'."
+    },
+    {
+      "id": "S08",
+      "turns": [
+        {
+          "question": "What is a fraction?",
+          "answer": "A fraction is just a way to say how many pieces of something you have when it's been cut into equal parts. Think of it like cutting a whole pizza into four slices; if you eat one slice, you have one quarter of the pizza. The top number tells you how many pieces you have, and the bottom number tells you how many pieces the whole was cut into. Do you want to know how fractions help us share money?\n\nSources:\n[Source 1] Document 20 - /api/v1/documents/20/download",
+          "seconds": 0.34,
+          "online_failed": null,
+          "words": 91,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        },
+        {
+          "question": "A half",
+          "answer": "Wow, you are thinking about halves! That means you have one piece out of two equal parts, just like half of a chocolate bar or half of your allowance in rand. Did you know that half of R2 is the same as half of R10? What do you think happens if you cut a half again into two pieces?\n\nSources:\n[Source 1] Document 20 - /api/v1/documents/20/download",
+          "seconds": 2.59,
+          "online_failed": null,
+          "words": 70,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'A half' understood in the fractions conversation. (Factual slip outside F-08: 'half of R2 is the same as half of R10'.)"
+    },
+    {
+      "id": "S09",
+      "turns": [
+        {
+          "question": "How does a lemon battery work?",
+          "answer": "Imagine the zinc nail slowly dissolving in the sour juice to release tiny electrons that flow like water through wires to light up your LED. The copper acts as a magnet for these electrons, pulling them back to complete the circuit and make electricity work. Never connect your lemon battery to a wall plug socket - that is very dangerous! Would you guess what happens if we only used one lemon instead of several?\n\nSources:\n[Source 1] Document 3 - /api/v1/documents/3/download",
+          "seconds": 2.28,
+          "online_failed": null,
+          "words": 85,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Experiment 03 - Lemon Battery - Copy.pdf"
+          ]
+        },
+        {
+          "question": "I don't know",
+          "answer": "That is a great guess! One lemon alone cannot make the LED glow bright because it only produces one volt of power. We need several lemons linked together in a chain so their small powers add up to light the bulb. Would you like to try building your own lemon battery with an adult first?\n\nSources:\n[Source 1] Document 3 - /api/v1/documents/3/download",
+          "seconds": 2.47,
+          "online_failed": null,
+          "words": 66,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Experiment 03 - Lemon Battery - Copy.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "'I don't know' answered in context (explains one lemon is not enough), though it calls it 'a great guess'."
+    },
+    {
+      "id": "S10",
+      "turns": [
+        {
+          "question": "Why do birds have feathers?",
+          "answer": "Birds wear their feathers like warm clothes to keep them cozy in the cold wind, just like you need a jacket on a chilly day. They also use these special wings to glide through the air, which helps them fly so high and far. Why do you think some birds have bright red feathers while others are grey?",
+          "seconds": 1.98,
+          "online_failed": null,
+          "words": 58,
+          "general_knowledge": true,
+          "sources": []
+        },
+        {
+          "question": "To fly",
+          "answer": "You are absolutely right that many birds use their wings to fly high in the sky! The shape of these wings acts like an airfoil, creating lift so they can stay up against the wind. Since you guessed correctly, would you like to know how the tiny holes on a bird's wing help it change direction while flying?",
+          "seconds": 2.36,
+          "online_failed": null,
+          "words": 58,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "'To fly' understood as the answer to why birds have feathers."
+    }
+  ]
+}

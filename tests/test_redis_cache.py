@@ -9,6 +9,10 @@ import numpy as np
 import pytest
 import pytest_asyncio
 
+# The Redis cache is optional and Sparky doesn't use it: skip these tests when the redis package
+# isn't installed (the service then switches caching off, so every test here would fail)
+pytest.importorskip("redis")
+
 try:
     from core.services.redis_cache_service import (
         CacheKeyType,

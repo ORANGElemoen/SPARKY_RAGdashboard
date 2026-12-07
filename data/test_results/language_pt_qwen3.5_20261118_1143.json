@@ -1,0 +1,204 @@
+{
+  "suite": "language",
+  "model": "qwen3.5",
+  "started": "2026-11-18T11:42:54",
+  "summary": {
+    "answers": 10,
+    "within_100_words": 10,
+    "mean_words": 73.4,
+    "median_seconds": 2.62,
+    "max_seconds": 3.18,
+    "passed": 10,
+    "marked": 10
+  },
+  "results": [
+    {
+      "id": "L01",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "Why is the sky blue?",
+          "answer": "Olá! O céu fica azul porque o sol joga luz que bate nas gotículas de água no ar e as espalha como um filtro mágico. A cor azul viaja mais fácil do que outras cores, então é a primeira que nossos olhos veem quando olham para cima. Por que achas que seria diferente se não houvesse nuvens no céu?",
+          "seconds": 2.4,
+          "online_failed": null,
+          "words": 59,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. In Portuguese and understandable; L01 wrongly credits water droplets for the blue sky."
+    },
+    {
+      "id": "L02",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "How do plants make their food?",
+          "answer": "Olá! As plantas fazem o seu próprio alimento nas folhas usando luz solar, água e ar. Primeiro, as raízes pegam a água da terra e depois as folhas usam o sol para transformar tudo em açúcar com ajuda de uma cor verde especial chamada clorofila. Por isso é que as folhas ficam verdes? Você acha que elas respiram também?\n\nFontes:\n[Fonte 1] Documento 14 - /api/v1/documents/14/download",
+          "seconds": 2.55,
+          "online_failed": null,
+          "words": 70,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L03",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "What is a fraction?",
+          "answer": "Olá! Imagine que um bolo inteiro é como uma bola de futebol completa. Um quarto é só um pedaço desse bolo cortado em quatro partes iguais. O número de cima conta quantos pedaços você tem e o de baixo diz em quantas partes o bolo foi dividido. Você já viu alguém dividir uma pizza assim?\n\nFontes:\n[Fonte 1] Documento 20 - /api/v1/documents/20/download",
+          "seconds": 2.45,
+          "online_failed": null,
+          "words": 66,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L04",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "Why does the Moon change shape?",
+          "answer": "Primeiro, o luar não muda de forma porque ele é como uma bola brilhante que reflete a luz do Sol. Depois, conforme ele gira ao redor da Terra, vemos partes diferentes da sua face iluminada, criando as fases que chamamos de lua crescente ou cheia. Por isso você acha que ela muda?\n\nFontes:\n[Fonte 1] Documento 18 - /api/v1/documents/18/download",
+          "seconds": 2.38,
+          "online_failed": null,
+          "words": 63,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L05",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "How does sound travel?",
+          "answer": "Primeiro, imagine que um som é como uma onda de água quando você joga uma pedra num rio. Depois, essas ondas viajam pelo ar até bater no seu tímpano, fazendo-o tremer e o seu cérebro ouvir a música. Por fim, se você fizer um som muito alto perto do ouvido de alguém, isso pode machucar os ouvidos, então nunca faça isso. Você já sentiu as vibrações no pescoço ao cantar?\n\nFontes:\n[Fonte 1] Documento 26 - /api/v1/documents/26/download",
+          "seconds": 2.96,
+          "online_failed": null,
+          "words": 81,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 13 - Sound - How Does Sound Travel.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L06",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "What is an electric circuit?",
+          "answer": "Um circuito é como um caminho fechado onde a energia elétrica viaja de uma bateria, passa por um fio e acende uma luz antes de voltar. É parecido com o caminho que as crianças correm numa pista desenhada na areia da praia. Primeiro você coloca a bateria, depois conecta os fios e por fim fecha o caminho para tudo funcionar. Por que a luz só acende se o caminho estiver totalmente fechado sem buracos?\n\nFontes:\n[Fonte 1] Documento 24 - /api/v1/documents/24/download",
+          "seconds": 2.84,
+          "online_failed": null,
+          "words": 85,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 11 - Electricity - What Is an Electric Circuit.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L07",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "How many planets are there?",
+          "answer": "Olá! Existem oito planetas que orbitam o nosso Sol, como se fossem oito amigos correndo ao redor da nossa casa. Eles vão desde o pequeno Mercúrio até o gigante Júpiter, e cada um tem uma história única de gelo, rocha ou gás. Você quer saber qual deles é o mais quente mesmo estando longe do Sol?\n\nFontes:\n[Fonte 1] Documento 17 - /api/v1/documents/17/download",
+          "seconds": 2.63,
+          "online_failed": null,
+          "words": 67,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L08",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "Why do we have day and night?",
+          "answer": "Primeiro, imagina que a Terra é como um globo girando no escuro. Depois, quando o sol brilha num lado, faz dia, mas no outro lado fica noite porque não recebe luz. Por fim, isso acontece porque a Terra gira em volta do seu próprio eixo todas as noites. Quer tentar explicar para teu pai por que ele vê o sol nascer?\n\nFontes:\n[Fonte 1] Documento 19 - /api/v1/documents/19/download",
+          "seconds": 2.62,
+          "online_failed": null,
+          "words": 72,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L09",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "What is a simple machine?",
+          "answer": "Olá! Imagine que uma máquina simples é como um ajudante invisível que usa a força do seu braço de um jeito mais inteligente. Por exemplo, o carrinho de mão que os construtores usam na África é um lebra e uma roda juntas para mover pedras pesadas sem cansar tanto. Você já viu alguém usar uma alavanca ou uma polia no seu bairro?\n\nFontes:\n[Fonte 1] Documento 22 - /api/v1/documents/22/download",
+          "seconds": 2.61,
+          "online_failed": null,
+          "words": 73,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 09 - Engineering - What Are Simple Machines.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L10",
+      "language": "pt",
+      "turns": [
+        {
+          "question": "How does my heart work?",
+          "answer": "O seu coração é um músculo forte que funciona como uma bomba, enviando sangue rico em oxigênio para todas as partes do seu corpo. Imagine que ele está sempre trabalhando, mesmo quando você dorme ou corre no parque com os seus amigos. Primeiro o coração bombeia o sangue para fora, depois ele volta para pegar mais oxigênio nos pulmões e por fim o ciclo começa de novo. Você acha que o seu coração bate mais rápido quando você faz um jogo de futebol ou quando está calmo?\n\nFontes:\n[Fonte 1] Documento 15 - /api/v1/documents/15/download",
+          "seconds": 3.18,
+          "online_failed": null,
+          "words": 98,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 02 - Biology - How Does Your Heart Work.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    }
+  ]
+}

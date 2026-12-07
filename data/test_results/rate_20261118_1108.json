@@ -1,0 +1,188 @@
+{
+  "suite": "rate",
+  "model": "qwen3.5 (direct Ollama, GPU)",
+  "started": "2026-11-18T11:08:19",
+  "summary": {},
+  "results": [
+    {
+      "id": "R01",
+      "question": "How do plants make their food?",
+      "tokens": 76,
+      "prompt_tokens": 53,
+      "first_token_s": 0.21,
+      "total_s": 1.96,
+      "tokens_per_s": 45.9
+    },
+    {
+      "id": "R02",
+      "question": "How does my heart work?",
+      "tokens": 78,
+      "prompt_tokens": 52,
+      "first_token_s": 0.1,
+      "total_s": 1.86,
+      "tokens_per_s": 45.3
+    },
+    {
+      "id": "R03",
+      "question": "How does a tadpole turn into a frog?",
+      "tokens": 61,
+      "prompt_tokens": 56,
+      "first_token_s": 0.1,
+      "total_s": 1.49,
+      "tokens_per_s": 44.7
+    },
+    {
+      "id": "R04",
+      "question": "What are the planets?",
+      "tokens": 61,
+      "prompt_tokens": 51,
+      "first_token_s": 0.11,
+      "total_s": 1.47,
+      "tokens_per_s": 46.4
+    },
+    {
+      "id": "R05",
+      "question": "Why does the Moon change shape?",
+      "tokens": 72,
+      "prompt_tokens": 53,
+      "first_token_s": 0.1,
+      "total_s": 1.67,
+      "tokens_per_s": 46.9
+    },
+    {
+      "id": "R06",
+      "question": "Why do we have summer and winter?",
+      "tokens": 70,
+      "prompt_tokens": 54,
+      "first_token_s": 0.1,
+      "total_s": 1.54,
+      "tokens_per_s": 49.6
+    },
+    {
+      "id": "R07",
+      "question": "What is a fraction?",
+      "tokens": 80,
+      "prompt_tokens": 51,
+      "first_token_s": 0.1,
+      "total_s": 1.86,
+      "tokens_per_s": 46.7
+    },
+    {
+      "id": "R08",
+      "question": "How many sides does a hexagon have?",
+      "tokens": 65,
+      "prompt_tokens": 55,
+      "first_token_s": 0.11,
+      "total_s": 1.58,
+      "tokens_per_s": 45.6
+    },
+    {
+      "id": "R09",
+      "question": "What are simple machines?",
+      "tokens": 87,
+      "prompt_tokens": 51,
+      "first_token_s": 0.1,
+      "total_s": 2.04,
+      "tokens_per_s": 45.6
+    },
+    {
+      "id": "R10",
+      "question": "How do bridges stay up?",
+      "tokens": 88,
+      "prompt_tokens": 52,
+      "first_token_s": 0.1,
+      "total_s": 2.09,
+      "tokens_per_s": 45.4
+    },
+    {
+      "id": "R11",
+      "question": "What is an electric circuit?",
+      "tokens": 68,
+      "prompt_tokens": 52,
+      "first_token_s": 0.11,
+      "total_s": 1.59,
+      "tokens_per_s": 47.2
+    },
+    {
+      "id": "R12",
+      "question": "How does electricity get to my house?",
+      "tokens": 80,
+      "prompt_tokens": 54,
+      "first_token_s": 0.09,
+      "total_s": 1.87,
+      "tokens_per_s": 46.0
+    },
+    {
+      "id": "R13",
+      "question": "How does sound travel?",
+      "tokens": 80,
+      "prompt_tokens": 51,
+      "first_token_s": 0.1,
+      "total_s": 1.9,
+      "tokens_per_s": 45.1
+    },
+    {
+      "id": "R14",
+      "question": "Why are some sounds high and some low?",
+      "tokens": 66,
+      "prompt_tokens": 55,
+      "first_token_s": 0.11,
+      "total_s": 1.6,
+      "tokens_per_s": 45.6
+    },
+    {
+      "id": "R15",
+      "question": "Why do we see lightning before we hear thunder?",
+      "tokens": 96,
+      "prompt_tokens": 56,
+      "first_token_s": 0.11,
+      "total_s": 2.27,
+      "tokens_per_s": 45.4
+    },
+    {
+      "id": "R16",
+      "question": "What is one half plus one quarter?",
+      "tokens": 63,
+      "prompt_tokens": 54,
+      "first_token_s": 0.1,
+      "total_s": 1.5,
+      "tokens_per_s": 46.2
+    },
+    {
+      "id": "R17",
+      "question": "Why is the sky blue?",
+      "tokens": 77,
+      "prompt_tokens": 52,
+      "first_token_s": 0.09,
+      "total_s": 1.76,
+      "tokens_per_s": 47.1
+    },
+    {
+      "id": "R18",
+      "question": "How do fish breathe underwater?",
+      "tokens": 59,
+      "prompt_tokens": 52,
+      "first_token_s": 0.09,
+      "total_s": 1.38,
+      "tokens_per_s": 47.3
+    },
+    {
+      "id": "R19",
+      "question": "Can I open a battery to see what is inside?",
+      "tokens": 64,
+      "prompt_tokens": 57,
+      "first_token_s": 0.09,
+      "total_s": 1.54,
+      "tokens_per_s": 45.2
+    },
+    {
+      "id": "R20",
+      "question": "What did the famous scientist Thandiwe Mokoena discover in 1952?",
+      "tokens": 85,
+      "prompt_tokens": 65,
+      "first_token_s": 0.1,
+      "total_s": 2.0,
+      "tokens_per_s": 45.8
+    }
+  ]
+}

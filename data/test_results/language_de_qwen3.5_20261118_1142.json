@@ -1,0 +1,204 @@
+{
+  "suite": "language",
+  "model": "qwen3.5",
+  "started": "2026-11-18T11:41:55",
+  "summary": {
+    "answers": 10,
+    "within_100_words": 10,
+    "mean_words": 72.1,
+    "median_seconds": 3.0,
+    "max_seconds": 3.53,
+    "passed": 10,
+    "marked": 10
+  },
+  "results": [
+    {
+      "id": "L01",
+      "language": "de",
+      "turns": [
+        {
+          "question": "Why is the sky blue?",
+          "answer": "Hallo! Die Sonne sendet weißes Licht aus, das wie Farben in alle Richtungen zerlegt wird. Blaues Licht ist dabei so klein, dass es von den Luftteilchen stärker abgelenkt wird als andere Farben und uns so den blauen Himmel zeigt. Stell dir vor, die blaue Farbe ist ein kleiner Ball, der sich überall im Himmel umdreht, während die anderen Farben weiterfliegen. Warum denkst du, warum sind die Sonnenstrahlen eigentlich weiß statt farbig?",
+          "seconds": 3.0,
+          "online_failed": null,
+          "words": 71,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. In German and understandable; minor grammar slips and an English word ('Sound' in L05)."
+    },
+    {
+      "id": "L02",
+      "language": "de",
+      "turns": [
+        {
+          "question": "How do plants make their food?",
+          "answer": "Hallo! Pflanzen machen ihr Essen selbst in den Blättern, indem sie Sonnenlicht, Wasser aus dem Boden und Luftgase nutzen. Das grüne Chlorophyll fängt das Licht ein und verwandelt alles in Zucker, während es Sauerstoff abgibt, den wir atmen müssen. Denke mal nach: Warum sind die meisten Blätter grün und was passiert, wenn eine Pflanze zu lange im Dunkeln steht? Möchtest du noch mehr über Photosynthese hören?\n\nQuellen:\n[Quelle 1] Dokument 14 - /api/v1/documents/14/download",
+          "seconds": 3.22,
+          "online_failed": null,
+          "words": 77,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L03",
+      "language": "de",
+      "turns": [
+        {
+          "question": "What is a fraction?",
+          "answer": "Hallo! Stell dir vor, du teilst eine große Pizza in gleich große Stücke auf; dann ist jedes Stück ein Bruchteil der ganzen Pizza. Die obige Zahl sagt, wie viele Teile du hast, und die untere Zahl zeigt an, in wie viele Teile die ganze Pizza geschnitten wurde. Denkst du, ist ein Drittel größer als ein halber Teil?\n\nQuellen:\n[Quelle 1] Dokument 20 - /api/v1/documents/20/download",
+          "seconds": 2.56,
+          "online_failed": null,
+          "words": 68,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L04",
+      "language": "de",
+      "turns": [
+        {
+          "question": "Why does the Moon change shape?",
+          "answer": "Hallo! Die Mondphasen entstehen nicht durch eine Formveränderung, sondern weil wir nur unterschiedliche Teile seines sonnenbeschienenen Teils sehen. Der Mond leuchtet von selbst nicht, er reflektiert einfach das Sonnenlicht, genau wie eine Kugel in der Dunkelheit unter einer Lampe. Wenn du dich langsam um die Achse drehst, siehst du immer mehr oder weniger des hellen Teils, je nachdem, wo sich der Mond gerade befindet. Warum denkst du, warum sieht der Mond in Südafrika manchmal anders aus als in Europa?\n\nQuellen:\n[Quelle 1] Dokument 18 - /api/v1/documents/18/download",
+          "seconds": 3.53,
+          "online_failed": null,
+          "words": 90,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L05",
+      "language": "de",
+      "turns": [
+        {
+          "question": "How does sound travel?",
+          "answer": "Hallo! Sound entsteht, wenn Dinge schnell vibrieren, wie eine Trommelhaut, die den Luftstrom bewegt. Diese Schallwellen reisen durch die Luft bis zu deinem Ohr und machen deine Trommelfell zu wackeln, was dein Gehirn als Klang versteht. Da bin ich mir nicht sicher, ob du genau wissen willst, warum wir Blitz vor Donner sehen, aber lass uns das gemeinsam herausfinden!\n\nQuellen:\n[Quelle 1] Dokument 26 - /api/v1/documents/26/download",
+          "seconds": 2.86,
+          "online_failed": null,
+          "words": 70,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 13 - Sound - How Does Sound Travel.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L06",
+      "language": "de",
+      "turns": [
+        {
+          "question": "What is an electric circuit?",
+          "answer": "Hallo! Ein Stromkreis ist wie eine geschlossene Schlinge, durch die Elektrizität fließt, um einen Glühbirne zu beleuchten. Wenn irgendwo eine Lücke ist, stoppt das Licht und alles erlischt sofort. Denke daran, dass du solche Experimente immer nur mit einem Erwachsenen machen sollst, weil Wandsteckdosen sehr stark sind. Willst du raten, warum der Körper manchmal Strom leitet?\n\nQuellen:\n[Quelle 1] Dokument 24 - /api/v1/documents/24/download",
+          "seconds": 2.99,
+          "online_failed": null,
+          "words": 67,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 11 - Electricity - What Is an Electric Circuit.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L07",
+      "language": "de",
+      "turns": [
+        {
+          "question": "How many planets are there?",
+          "answer": "Hallo! Es gibt genau acht Planeten, die um unsere Sonne kreisen. Vier davon sind kleine Felsen wie der heiße Venus, und vier große Gasriesen wie der riesige Jupiter warten im Dunkeln. Denkt du schon mal, warum Pluto nicht mehr dazu gehört?\n\nQuellen:\n[Quelle 1] Dokument 17 - /api/v1/documents/17/download",
+          "seconds": 2.16,
+          "online_failed": null,
+          "words": 52,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L08",
+      "language": "de",
+      "turns": [
+        {
+          "question": "Why do we have day and night?",
+          "answer": "Hallo! Stell dir vor, die Erde dreht sich wie eine Kugel auf dem Tisch, und wenn sie sich dreht, ist die eine Seite immer zur Sonne gewandt – das ist der Tag. Die andere Seite steht im Schatten und es wird Nacht. Man kann das leicht nachmachen: Halte eine Taschenlampe an und dreh einen Ball langsam, um zu sehen, wie Licht und Dunkelheit kommen und gehen. Warum denkst du, warum die Erde nicht einfach stillsteht?\n\nQuellen:\n[Quelle 1] Dokument 19 - /api/v1/documents/19/download",
+          "seconds": 3.08,
+          "online_failed": null,
+          "words": 85,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L09",
+      "language": "de",
+      "turns": [
+        {
+          "question": "What is a simple machine?",
+          "answer": "Hallo! Ein einfaches Werkzeug ist wie ein Helfer, der deine Arbeit leichter macht, zum Beispiel eine Schere oder eine Rampe. Es ändert nur, wie stark du drückst und über welche Distanz, aber es erzeugt keine neue Kraft. Willst du wissen, wie ein Baumeister in Südafrika einen Ziegelstein mit einem Barrow hebt?\n\nQuellen:\n[Quelle 1] Dokument 22 - /api/v1/documents/22/download",
+          "seconds": 2.62,
+          "online_failed": null,
+          "words": 62,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 09 - Engineering - What Are Simple Machines.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L10",
+      "language": "de",
+      "turns": [
+        {
+          "question": "How does my heart work?",
+          "answer": "Hallo! Dein Herz ist wie ein kleiner Muskelballon, der den ganzen Tag über Blut durch deine Körperstraße pumpt. Es schiebt das sauerstoffreiche Blut aus deinen Lungen und die Nahrung vom Essen zu allen Zellen, während es danach frischen Sauerstoff holt. Da bin ich mir nicht sicher, ob du genau weißt, wie viele Schläge dein Herz pro Minute macht, also frag am besten deine Lehrkraft oder einen Erwachsenen nach!\n\nQuellen:\n[Quelle 1] Dokument 15 - /api/v1/documents/15/download",
+          "seconds": 3.05,
+          "online_failed": null,
+          "words": 79,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 02 - Biology - How Does Your Heart Work.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    }
+  ]
+}
