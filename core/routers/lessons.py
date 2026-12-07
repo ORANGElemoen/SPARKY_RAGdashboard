@@ -141,7 +141,7 @@ async def delete_lesson(lesson_id: int):
 
 @router.get("/results")
 async def results():
-    return {"results": await _repo().list_results()}
+    return {"results": await _repo().list_results(kind="lesson")}
 
 
 @router.get("/results/{progress_id}")

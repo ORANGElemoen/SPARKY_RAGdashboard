@@ -5,7 +5,12 @@ Stored in the main SQLite database next to the interaction log, so the backup sc
 Docker image include them without extra steps.
 
 A lesson's content is JSON: {"hook", "outcomes": [...], "steps": [...],
-"quiz": [{"question", "answer", "why"}], "safety", "recap"}. `levels` is a comma-separated
+"quiz": [{"question", "answer", "why"}], "safety", "recap"}.
+
+`kind` is "lesson" or "experiment". An experiment is a hands-on activity with no quiz: its
+content is {"hook" (what it is), "materials": [...], "steps": [...], "expect" (what the
+learner should see), "safety", "recap" (why it works)}. Both share these tables and the
+spoken engine in core/services/lesson_service.py. `levels` is a comma-separated
 subset of LEVELS: who the lesson is for. Only lessons the teacher marked `available` are
 offered to learners.
 """
@@ -19,6 +24,7 @@ from .sqlite_repository import SQLiteRepository
 logger = logging.getLogger(__name__)
 
 LEVELS = ("easy", "intermediate", "advanced")
+KINDS = ("lesson", "experiment")
 
 
 def level_for_grade(grade: str) -> str:
@@ -75,6 +81,11 @@ class LessonRepository(SQLiteRepository):
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_lesson_progress_session ON lesson_progress(session_id, finished_at)"
             )
+            # Experiments share the lesson tables; older databases get the column here
+            for table in ("lessons", "lesson_progress"):
+                columns = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+                if "kind" not in columns:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN kind TEXT NOT NULL DEFAULT 'lesson'")
             # Each quiz answer: what the learner said, Sparky's mark and how it decided
             # ("match": the answer's words were said, "ai": the model judged it, "teacher": re-marked)
             conn.execute(
@@ -107,10 +118,19 @@ class LessonRepository(SQLiteRepository):
         lesson["available"] = bool(lesson.get("available"))
         return lesson
 
-    async def list_lessons(self, available_only: bool = False, level: str = "") -> List[Dict[str, Any]]:
+    async def list_lessons(self, available_only: bool = False, level: str = "",
+                           kind: Optional[str] = "lesson") -> List[Dict[str, Any]]:
+        """Lessons (kind="lesson"), experiments (kind="experiment"), or both (kind=None)."""
+        where, params = [], []
+        if available_only:
+            where.append("available = 1")
+        if kind:
+            where.append("kind = ?")
+            params.append(kind)
         with self.get_connection() as conn:
             rows = conn.execute(
-                "SELECT * FROM lessons" + (" WHERE available = 1" if available_only else "") + " ORDER BY title"
+                "SELECT * FROM lessons" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY title",
+                params,
             ).fetchall()
         lessons = [self._lesson(r) for r in rows]
         if level:
@@ -125,23 +145,25 @@ class LessonRepository(SQLiteRepository):
     async def save_lesson(self, lesson: Dict[str, Any]) -> int:
         """Insert (no id) or update a lesson. Returns its id."""
         levels = ",".join(x for x in LEVELS if x in (lesson.get("levels") or LEVELS))
+        kind = lesson.get("kind") if lesson.get("kind") in KINDS else "lesson"
         values = (
             lesson["title"].strip(), (lesson.get("topic") or "").strip(), levels,
             1 if lesson.get("available") else 0, lesson.get("source_document_id"),
-            json.dumps(lesson.get("content") or {}, ensure_ascii=False),
+            json.dumps(lesson.get("content") or {}, ensure_ascii=False), kind,
         )
         with self.get_connection() as conn:
             if lesson.get("id"):
                 conn.execute(
                     """UPDATE lessons SET title = ?, topic = ?, levels = ?, available = ?,
-                       source_document_id = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?""",
+                       source_document_id = ?, content = ?, kind = ?, updated_at = CURRENT_TIMESTAMP
+                       WHERE id = ?""",
                     (*values, lesson["id"]),
                 )
                 lesson_id = int(lesson["id"])
             else:
                 cursor = conn.execute(
-                    """INSERT INTO lessons (title, topic, levels, available, source_document_id, content)
-                       VALUES (?, ?, ?, ?, ?, ?)""",
+                    """INSERT INTO lessons (title, topic, levels, available, source_document_id, content, kind)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
                     values,
                 )
                 lesson_id = cursor.lastrowid
@@ -235,7 +257,7 @@ class LessonRepository(SQLiteRepository):
 
     async def update_progress(self, progress_id: int, **fields) -> None:
         allowed = {"lesson_id", "lesson_title", "level", "stage", "step_index", "quiz_index", "score",
-                   "quiz_total", "offered"}
+                   "quiz_total", "offered", "kind"}
         fields = {k: (json.dumps(v) if k == "offered" else v) for k, v in fields.items() if k in allowed}
         if not fields:
             return
@@ -308,8 +330,8 @@ class LessonRepository(SQLiteRepository):
             conn.commit()
         return int(score)
 
-    async def list_results(self, limit: int = 200) -> List[Dict[str, Any]]:
-        """Lessons learners actually began (not menus), newest first, for the teacher."""
+    async def list_results(self, limit: int = 200, kind: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Lessons (or experiments) learners actually began (not menus), newest first, for the teacher."""
         with self.get_connection() as conn:
             has_devices = conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'devices'").fetchone()
@@ -317,7 +339,8 @@ class LessonRepository(SQLiteRepository):
             join = "LEFT JOIN devices d ON d.id = p.device_id" if has_devices else ""
             rows = conn.execute(
                 f"""SELECT p.*, {name} AS device_name FROM lesson_progress p {join}
-                    WHERE p.lesson_id IS NOT NULL ORDER BY p.id DESC LIMIT ?""",
-                (limit,),
+                    WHERE p.lesson_id IS NOT NULL{" AND p.kind = ?" if kind else ""}
+                    ORDER BY p.id DESC LIMIT ?""",
+                (*((kind,) if kind else ()), limit),
             ).fetchall()
         return [dict(r) for r in rows]

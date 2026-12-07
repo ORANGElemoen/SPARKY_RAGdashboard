@@ -122,7 +122,8 @@ def load_language_strings() -> Dict[str, str]:
             english = Path("config/languages/en.yaml")
             if current_language != "en" and english.exists():
                 with open(english, "r", encoding="utf-8") as f:
-                    merged.update({k: v for k, v in (yaml.safe_load(f) or {}).items() if k.startswith("lesson_")})
+                    merged.update({k: v for k, v in (yaml.safe_load(f) or {}).items()
+                                   if k.startswith(("lesson_", "experiment_"))})
             merged.update(strings)
             # Not a real language string - used to keep the response cache key
             # scoped to the language active when the answer was generated, so
@@ -256,7 +257,7 @@ Reply NEW if it asks about something else, even a science topic.
 Reply with one word: SAME or NEW."""
 
 # A question asked during a lesson is very likely about that lesson, so passages from the lesson's
-# own sheet are used from a lower match than the usual RAG_SIMILARITY_THRESHOLD (0.45)
+# own sheet are used from a lower match than the usual RAG_SIMILARITY_THRESHOLD (0.35)
 LESSON_SHEET_THRESHOLD = float(os.getenv("RAG_LESSON_SHEET_THRESHOLD", "0.30"))
 
 # What kind of message the child said, so Sparky doesn't say "Good question!" to an answer
@@ -307,7 +308,10 @@ class RAGConfig:
 
     def __init__(self):
         # Core settings - simple and clear
-        self.similarity_threshold = float(os.getenv("RAG_SIMILARITY_THRESHOLD", "0.45"))
+        # 0.35 since 2026-11-18 (scripts/eval_retrieval.py): finds the right fact sheet for 21 of 28
+        # follow-up questions (13 at 0.45) and never a wrong one; 8 of 10 unrelated questions stay
+        # general knowledge, and the other 2 drew a related sheet.
+        self.similarity_threshold = float(os.getenv("RAG_SIMILARITY_THRESHOLD", "0.35"))
         self.max_results = int(os.getenv("RAG_MAX_RESULTS", "3"))
         self.require_sources = bool(
             os.getenv("RAG_REQUIRE_SOURCES", "true").lower() == "true"
@@ -423,7 +427,8 @@ class SimpleRAGService:
                 ai_response = {**ai_response, "text": f"{opener} {ai_response['text']}",
                                "spoken_text": f"{opener} {ai_response.get('spoken_text', ai_response['text'])}"}
             if lesson and lesson.after:  # a question in the middle of a lesson: then how to carry on
-                ai_response = {**ai_response, "text": f"{ai_response['text']} {lesson.after}",
+                body, sep, cited = ai_response["text"].partition("\n\nSources:")   # keep the sources last
+                ai_response = {**ai_response, "text": f"{body} {lesson.after}{sep}{cited}",
                                "spoken_text": f"{ai_response.get('spoken_text', ai_response['text'])} {lesson.after}"}
 
             # 5. Format response
@@ -931,8 +936,9 @@ class SimpleRAGService:
                 yield ("sentence", sentence)
 
             lead = f"{opener} " if opener else ""
+            body, sep, cited = result["text"].partition("\n\nSources:")   # keep the sources last
             response = {
-                "answer": lead + result["text"] + tail,
+                "answer": lead + body + tail + sep + cited,
                 "spoken_answer": lead + result.get("spoken_text", result["text"]) + tail,
                 "message_type": message_type,
                 "sources": result["sources"],

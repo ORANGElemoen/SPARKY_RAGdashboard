@@ -188,6 +188,10 @@ opener_note: "(You have already said \"{opener}\" out loud. Carry straight on wi
 # grade sets the level. A learner starts one by voice with a message containing one of
 # lesson_start_words. {titles} is a list joined with lesson_list_join / lesson_list_last.
 lesson_start_words: ["lesson", "lessons"]
+# ...but only as a request ("Can we do a lesson?", "lesson please", or just "lesson"), and not when
+# the learner is saying thanks ("No, it's okay. Thank you for the lesson")
+lesson_request_words: ["can", "could", "do", "let", "lets", "want", "have", "is", "are", "any", "what", "which", "try", "show", "give", "start", "like", "got", "please", "teach", "another", "new"]
+lesson_thanks_words: ["thank", "thanks"]
 lesson_list_join: ", "
 lesson_list_last: " and "
 lesson_none: "I don't have any lessons ready right now. Ask your teacher to choose some for me! What else would you like to know?"
@@ -219,5 +223,52 @@ lesson_stopped: "Okay, we'll stop the lesson here. You can start it again any ti
 # Spoken navigation, matched as whole words in short messages (5 words or fewer)
 lesson_next_words: ["next", "done", "ready", "yes", "yeah", "okay", "ok", "finished", "go", "start", "sure", "continue"]
 lesson_repeat_words: ["repeat", "again", "pardon"]
-lesson_stop_words: ["stop", "quit", "end", "exit", "cancel"]
-lesson_no_words: ["no", "nope", "not", "later"]
+lesson_stop_words: ["stop", "quit", "exit", "cancel"]
+# In a message of any length, one of these with a lesson/experiment word stops it ("We can stop the
+# experiment", "leave the lesson"). "end" counts only here: on its own it is often a mishearing ("the egg sinks").
+# A "no" with a want-word and a lesson/experiment word also stops it ("I don't want to do this lesson", "no more
+# experiment"), unless it also says go ("why don't we start the lesson").
+lesson_stop_phrase_words: ["stop", "quit", "exit", "cancel", "end", "finish", "leave", "skip"]
+lesson_no_words: ["no", "nope", "not", "later", "thanks", "thank"]
+# A clear "no" in a longer reply while choosing ("No, I don't want to do a lesson right now"):
+# one of lesson_decline_words AND one of lesson_decline_want_words, so "I don't know, which
+# ones are there?" is not a no. "don't" is split into "don" and "t" before matching.
+lesson_decline_words: ["no", "not", "don", "dont", "nope", "nah", "never", "nothing"]
+lesson_decline_want_words: ["want", "like", "feel", "now", "today", "later", "thanks", "thank", "more", "anymore"]
+# Before step one, a longer reply with one of these starts it ("Okay, we can start the experiment")
+lesson_begin_words: ["start", "begin", "ready", "go"]
+# During the steps, a longer reply with a next word and one of these moves on ("We can go to the next step")
+lesson_step_words: ["step"]
+# A question asked while subjects or lessons are listed ("Why is the sky blue?") leaves the list and is
+# answered normally; during the steps, a one-word reply that is not a command and not one of these
+# was probably misheard ("stout" for "start"), so Sparky asks again instead of answering it
+lesson_question_words: ["why", "how", "tell", "explain", "who", "where", "when"]
+lesson_short_question_words: ["why", "how", "what", "who", "where", "when", "which", "really"]
+lesson_not_caught: "Sorry, I didn't catch that. Say next to carry on, repeat to hear it again, or stop to finish."
+lesson_not_caught_ready: "Sorry, I didn't catch that. Say start when you're ready, or go back to choose another one."
+# "Go back" after a lesson was chosen goes to its subject's list, unless one of these is said
+lesson_all_subjects_words: ["subjects", "subject", "categories", "category", "all"]
+
+# ---------------------------------------------------------------- hands-on experiments
+# Like lessons, but no quiz: Sparky lists the experiments, says what is needed, gives the steps
+# one at a time, answers any question in between from the experiment's sheet, and ends with
+# what the learner should see and why it works. Started by a message with one of
+# experiment_start_words AND one of experiment_request_words ("Is there an experiment we can
+# do?"), so "I did an experiment at school" is answered normally. Each experiment_* string
+# replaces the lesson_* string of the same name; navigation words are shared with lessons.
+experiment_start_words: ["experiment", "experiments", "activity", "activities"]
+experiment_request_words: ["can", "could", "do", "let", "lets", "want", "have", "is", "are", "any", "what", "which", "try", "show", "give", "start", "like", "got"]
+experiment_none: "I don't have any experiments ready right now. Ask your teacher to choose some for me! What else would you like to know?"
+experiment_offer_one: "I have an experiment for you: {title}. Shall we do it?"
+experiment_offer_many: "I have {count} experiments for you: {titles}. Which one would you like to do?"
+experiment_which: "Which experiment would you like? I have {titles}."
+experiment_offer_categories: "We've got experiments about {categories}. Which subject would you like?"
+experiment_which_category: "Which subject would you like? I have experiments about {categories}."
+experiment_not_now: "Okay, no experiment for now. What would you like to talk about?"
+experiment_intro: "Let's do the {title} experiment! {hook}"
+experiment_materials: "You will need {materials}."
+experiment_ready: "Say start when you have everything ready, or go back to choose another one."
+experiment_last_step_prompt: "That was the last step! Say done when you've finished."
+experiment_after_question: "When you're ready, say next to carry on with the experiment."
+experiment_wrap: "{expect} {recap} Well done for finishing the experiment! Do you have any questions about it?"
+experiment_stopped: "Okay, we'll stop the experiment here. Just ask for an experiment whenever you want another one!"

@@ -11,8 +11,14 @@ lesson", "what lessons can I do?") and picks one of the lessons offered. Then:
 else during the steps is treated as a question: Sparky answers it normally, then says how to
 carry on. Quiz answers are marked against the teacher's answer key.
 
+Experiments work the same way, started with "experiment" ("Sparky, is there an experiment we
+can do?"): subjects -> experiments -> what you need -> steps -> what you should see and why it
+works. They have no quiz, and a question during the steps ("why is my LED not lighting up?") is
+answered normally from the experiment's own sheet. Their wording is the experiment_* strings,
+which replace the matching lesson_* ones (see _strings).
+
 Everything Sparky says comes from the language file. handle() returns None when the message
-has nothing to do with a lesson, so Sparky answers it as usual.
+has nothing to do with a lesson or experiment, so Sparky answers it as usual.
 """
 
 import logging
@@ -35,7 +41,7 @@ PICK_PROMPT = """A child was offered these choices and replied. Which one did th
 
 Child said: {message}
 
-Reply with its number only, or 0 if the child chose none of them."""
+Reply with its number only, or 0 if the child chose none of them, asked a question or said something else."""
 
 MARK_PROMPT = """A child answered a quiz question out loud. Speech recognition may have misspelt some words.
 
@@ -77,17 +83,38 @@ class LessonService:
         self.grade = grade_loader or load_learner_grade
 
     # ------------------------------------------------------------------ entry point
+    def _strings(self, kind: str) -> Dict[str, Any]:
+        """The language strings, with experiment_* wording in place of lesson_* for experiments."""
+        s = self.strings()
+        if kind != "experiment":
+            return s
+        swapped = {"lesson_" + k[len("experiment_"):]: v for k, v in s.items() if k.startswith("experiment_")}
+        return {**s, **swapped}
+
     async def handle(self, query: str, session_id: Optional[str], device_id: Optional[int] = None,
                      idle_minutes: int = 60) -> Optional[LessonTurn]:
         if not session_id or self.repo is None:
             return None
-        s = self.strings()
         words = _words(query)
         progress = await self.repo.active_progress(session_id, idle_minutes)
+        s = self.strings()
+        # "Is there an experiment we can do?" - but not "I did an experiment at school today"
+        wants = None
+        if _has(words, s.get("experiment_start_words")) and _has(words, s.get("experiment_request_words")):
+            wants = "experiment"
+        # "Can we do a lesson?" / "lesson please" - but not "Thank you for the lesson"
+        elif (_has(words, s.get("lesson_start_words")) and not _has(words, s.get("lesson_thanks_words"))
+                and (len(words) <= 3 or _has(words, s.get("lesson_request_words")))):
+            wants = "lesson"
+        # Asking for experiments while a lesson is open (or the other way round) switches over
+        if progress is not None and wants and wants != (progress.get("kind") or "lesson"):
+            await self.repo.finish_progress(progress["id"], "replaced")
+            progress = None
         if progress is None:
-            if _has(words, s.get("lesson_start_words")):
-                return await self._offer(session_id, device_id, s)
+            if wants:
+                return await self._offer(session_id, device_id, self._strings(wants), wants)
             return None
+        s = self._strings(progress.get("kind") or "lesson")
         turn = await self._continue(progress, query, words, s)
         if turn is not None:
             turn.progress_id = progress["id"]
@@ -95,7 +122,7 @@ class LessonService:
 
     async def _continue(self, progress, query, words, s) -> Optional[LessonTurn]:
         short = len(words) <= MAX_NAV_WORDS
-        if short and _has(words, s.get("lesson_stop_words")):
+        if self._stops(words, short, s, progress["stage"]):
             await self.repo.finish_progress(progress["id"], "stopped")
             return LessonTurn(reply=s["lesson_stopped"])
         stage = progress["stage"]
@@ -115,6 +142,29 @@ class LessonService:
             return await self._quiz(progress, lesson, query, words, short, s)
         return None
 
+    def _stops(self, words, short, s, stage="") -> bool:
+        """'stop' in a short reply; 'stop/leave the experiment' in any length; and once one is chosen or under way,
+        'I don't want to do this lesson' (while lists are shown, a no is answered by the list's own "not now")."""
+        if short and _has(words, s.get("lesson_stop_words")):
+            return True
+        topic = list(s.get("lesson_start_words") or []) + list(s.get("experiment_start_words") or [])
+        if not _has(words, topic):
+            return False
+        if _has(words, s.get("lesson_stop_phrase_words")):
+            return True
+        # "I don't want to do this lesson", "no more experiment" - but not "why don't we start the lesson now?"
+        return (stage in ("ready", "steps", "quiz") and self._declines(words, s)
+                and not _has(words, s.get("lesson_begin_words")))
+
+    def _leaves_menu(self, words, s) -> bool:
+        """A question asked while subjects or lessons are listed ('Why is the sky blue?')."""
+        return _has(words, s.get("lesson_question_words"))
+
+    @staticmethod
+    def _misheard(words, s) -> bool:
+        """A one-word reply that is no command and no question ("stout" for "start")."""
+        return len(words) == 1 and not _has(words, s.get("lesson_short_question_words"))
+
     # ------------------------------------------------------------------ choosing a lesson
     def _category(self, lesson, s) -> str:
         """A lesson's subject (its "topic"); lessons without one are grouped as "other things"."""
@@ -128,17 +178,18 @@ class LessonService:
         return [names[k] for k in sorted(names)]
 
     async def _available(self, progress) -> List[Dict[str, Any]]:
-        """The lessons on offer for this learner's level right now."""
-        return await self.repo.list_lessons(available_only=True, level=progress.get("level") or "")
+        """The lessons (or experiments) on offer for this learner's level right now."""
+        return await self.repo.list_lessons(available_only=True, level=progress.get("level") or "",
+                                            kind=progress.get("kind") or "lesson")
 
-    async def _offer(self, session_id, device_id, s) -> LessonTurn:
+    async def _offer(self, session_id, device_id, s, kind="lesson") -> LessonTurn:
         """'What lessons can I do?': the subjects that have lessons on offer, then the lessons in one."""
         level = level_for_grade(self.grade())
-        lessons = await self.repo.list_lessons(available_only=True, level=level)
+        lessons = await self.repo.list_lessons(available_only=True, level=level, kind=kind)
         if not lessons:
             return LessonTurn(reply=s["lesson_none"])
         progress_id = await self.repo.start_progress(session_id, device_id, "choosing_category", level=level,
-                                                     offered=[x["id"] for x in lessons])
+                                                     offered=[x["id"] for x in lessons], kind=kind)
         return LessonTurn(reply=self._list_categories(lessons, s, s["lesson_offer_categories"]),
                           progress_id=progress_id)
 
@@ -164,13 +215,41 @@ class LessonService:
         if chosen:
             return await self._begin(progress, chosen, s)
         categories = self._categories(lessons, s)
-        category = self._match_name(words, categories) or await self._ask_which_name(query, categories)
-        if category:
-            return await self._show_category(progress, lessons, category, s)
-        if len(words) <= MAX_NAV_WORDS and _has(words, s.get("lesson_no_words")):
+        category = self._match_name(words, categories)
+        if not category and self._declines(words, s):        # "No, I don't want to do one right now"
             await self.repo.finish_progress(progress["id"], "stopped")
             return LessonTurn(reply=s["lesson_not_now"])
+        if not category and self._leaves_menu(words, s):     # a question: leave the list, answer it
+            await self.repo.finish_progress(progress["id"], "stopped")
+            return None
+        category = category or await self._ask_which_name(query, categories)
+        if category:
+            return await self._show_category(progress, lessons, category, s)
         return LessonTurn(reply=self._list_categories(lessons, s, s["lesson_which_category"]))
+
+    @staticmethod
+    def _declines(words, s) -> bool:
+        """A no in a short reply ("no thanks"), or a clear one in any length ("I don't want to...")."""
+        if len(words) <= MAX_NAV_WORDS and _has(words, s.get("lesson_no_words")):
+            return True
+        return _has(words, s.get("lesson_decline_words")) and _has(words, s.get("lesson_decline_want_words"))
+
+    async def _go_back(self, progress, lesson, words, s) -> LessonTurn:
+        """'Go back' after choosing: to the list it came from, another subject, or all subjects."""
+        everything = await self._available(progress)
+        if not everything:
+            await self.repo.finish_progress(progress["id"], "stopped")
+            return LessonTurn(reply=s["lesson_none"])
+        category = self._match_name(words, self._categories(everything, s))
+        if category is None and not _has(words, s.get("lesson_all_subjects_words")):
+            own = self._category(lesson, s)                    # back to the list this one came from,
+            if sum(self._category(x, s) == own for x in everything) > 1:
+                category = own                                 # unless it was the only one in it
+        if category:
+            return await self._show_category(progress, everything, category, s)
+        await self.repo.update_progress(progress["id"], stage="choosing_category",
+                                        offered=[x["id"] for x in everything])
+        return LessonTurn(reply=self._list_categories(everything, s, s["lesson_offer_categories"]))
 
     @staticmethod
     def _match_name(words, names) -> Optional[str]:
@@ -214,6 +293,12 @@ class LessonService:
         category = self._match_name(words, self._categories(everything, s))   # another subject by name
         if category:
             return await self._show_category(progress, everything, category, s)
+        if self._declines(words, s):
+            await self.repo.finish_progress(progress["id"], "stopped")
+            return LessonTurn(reply=s["lesson_not_now"])
+        if self._leaves_menu(words, s):                      # a question: leave the list, answer it
+            await self.repo.finish_progress(progress["id"], "stopped")
+            return None
         chosen = await self._ask_which(query, listed) if listed else None    # "the second one"
         if chosen:
             return await self._begin(progress, chosen, s)
@@ -257,6 +342,9 @@ class LessonService:
         outcomes = [o.strip().rstrip(".") for o in content.get("outcomes") or [] if o.strip()]
         if outcomes:
             parts.append(s["lesson_outcomes"].format(outcomes=self._join(outcomes, s)))
+        materials = [m.strip().rstrip(".") for m in content.get("materials") or [] if m.strip()]
+        if materials and s.get("lesson_materials"):
+            parts.append(s["lesson_materials"].format(materials=self._join(materials, s)))
         if content.get("safety"):
             parts.append(content["safety"].strip())
         parts.append(s["lesson_ready"])
@@ -264,12 +352,21 @@ class LessonService:
 
     # ------------------------------------------------------------------ the steps
     async def _ready(self, progress, lesson, words, short, s) -> LessonTurn:
+        if _has(words, s.get("lesson_back_words")):           # "no, can we go back to electricity?"
+            return await self._go_back(progress, lesson, words, s)
+        if not short and self._declines(words, s) and not _has(words, s.get("lesson_begin_words")):
+            await self.repo.finish_progress(progress["id"], "stopped")      # (not "why don't we start it now?")
+            return LessonTurn(reply=s["lesson_not_now"])
         if short and _has(words, s.get("lesson_no_words")):
             return LessonTurn(reply=s["lesson_waiting"])
         if short and _has(words, s.get("lesson_repeat_words")):
             return LessonTurn(reply=self._intro(lesson, s))
-        if short and _has(words, s.get("lesson_next_words")):
+        # "Okay, we can start the experiment" is longer than a command, but clearly means go; so does "let's begin"
+        begin = _has(words, s.get("lesson_begin_words"))
+        if (_has(words, s.get("lesson_next_words")) or (begin and short)) and (short or begin):
             return await self._show_step(progress, lesson, 0, s)
+        if self._misheard(words, s) and s.get("lesson_not_caught_ready"):
+            return LessonTurn(reply=s["lesson_not_caught_ready"])
         return self._question(lesson, s)
 
     async def _steps(self, progress, lesson, words, short, s) -> LessonTurn:
@@ -278,10 +375,13 @@ class LessonService:
             return LessonTurn(reply=s["lesson_waiting"])
         if short and _has(words, s.get("lesson_repeat_words")):
             return await self._show_step(progress, lesson, index, s)
-        if short and _has(words, s.get("lesson_next_words")):
+        # "next", or a longer "we can go to the next step"
+        if _has(words, s.get("lesson_next_words")) and (short or _has(words, s.get("lesson_step_words"))):
             if index + 1 < len(lesson["content"].get("steps") or []):
                 return await self._show_step(progress, lesson, index + 1, s)
             return await self._start_quiz(progress, lesson, s)
+        if self._misheard(words, s) and s.get("lesson_not_caught"):
+            return LessonTurn(reply=s["lesson_not_caught"])
         return self._question(lesson, s)
 
     @staticmethod
@@ -353,8 +453,9 @@ class LessonService:
         await self.repo.update_progress(progress["id"], score=score, stage="done")
         await self.repo.finish_progress(progress["id"], "completed")
         recap = (lesson["content"].get("recap") or "").strip()
-        return LessonTurn(reply=s["lesson_wrap"].format(score=score, total=progress["quiz_total"], recap=recap)
-                          .replace("  ", " "))
+        expect = (lesson["content"].get("expect") or "").strip()
+        reply = s["lesson_wrap"].format(score=score, total=progress["quiz_total"], recap=recap, expect=expect)
+        return LessonTurn(reply=re.sub(r"\s{2,}", " ", reply).strip())
 
     # ------------------------------------------------------------------ helpers
     @staticmethod
