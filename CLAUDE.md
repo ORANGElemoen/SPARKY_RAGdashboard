@@ -22,6 +22,10 @@ This file (CLAUDE.md) is the shorter, ongoing-guidance version.
 **Hardware ("Sparky") status**: the ESP32 works end to end on real hardware:
 WiFi captive portal onboarding, device auth, Studio pack sync (faces and voice
 lines), live mic recording, and streamed answers played through the speaker.
+Its INMP441 microphone failed in November 2026 (SD output never above ~0.65 V), so
+the laptop's microphone stands in (`core/services/relay_mic.py`, on while
+`data/laptop_mic.on` exists). See [docs/HANDOVER.md](docs/HANDOVER.md) for the state
+at the December 2026 handover.
 The board is local first: it uses the laptop's Windows hotspot
 (`192.168.137.1`) with no internet needed, and ngrok is only a backup for when
 the laptop can't be there. See

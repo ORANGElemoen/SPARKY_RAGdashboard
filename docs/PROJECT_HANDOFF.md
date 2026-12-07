@@ -4,6 +4,10 @@
 on what this project actually is *now*, what's built, what's fixed, what's fragile, and
 what's next — without having to rediscover everything from scratch.
 
+> **Taking the project over?** Read [HANDOVER.md](HANDOVER.md) first: the state at the December
+> 2026 handover, the broken microphone and its workaround, and what is kept outside GitHub. This
+> document is the older, detailed developer history.
+
 ## What this project actually is
 
 This started as a generic, open-source "upload documents, ask questions" RAG (Retrieval-

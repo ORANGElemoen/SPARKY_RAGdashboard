@@ -1,250 +1,186 @@
-# STEM Voice Tutor
+# SPARKY: a talking robot that guides hands-on science without the internet
 
-A locally-hosted, voice-driven STEM tutor built for children in low-connectivity
-areas (developed with Sub-Saharan Africa deployments in mind). A child asks a
-question by voice; the system transcribes it, answers it in a fun, encouraging
-way grounded in your uploaded STEM textbooks (or its own general knowledge when
-nothing relevant is uploaded), and speaks the answer back — all running fully
-offline on local hardware, with no cloud APIs and no per-query cost.
+<img src="docs/images/sparky.jpg" alt="Sparky, a small black 3D-printed robot with a blue LED-matrix face and a blue button on its head" width="260" align="right">
 
-It started as a generic "upload documents, ask questions" RAG system and has
-since been repurposed specifically for this use case. The text-based document
-Q&A interface still works and is still useful on its own, but the voice pipeline
-is now the primary feature.
+Sparky is a voice-driven science tutor for primary-school children, built for classrooms with
+little or no internet. A child presses the button on Sparky's head and asks a question out loud.
+A laptop nearby turns the speech into text, finds the answer in Sparky's own fact sheets and
+experiment sheets, writes a short, friendly reply, and Sparky says it back in its own voice. It
+can also lead a child through a spoken lesson or a hands-on experiment, step by step, with a quiz
+at the end.
 
-![Status](https://img.shields.io/badge/Status-Active%20Development-yellow)
-![Python](https://img.shields.io/badge/Python-3.8%2B-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
+Everything runs on the laptop and Sparky. No cloud service, no subscription, and no internet is
+needed: the laptop makes its own Wi-Fi hotspot and Sparky connects to it.
 
-## Table of Contents
+Final-year project, EERI474, North-West University, 2026 (R.S. du Plessis).
+The full report is in [docs/report/](docs/report/).
 
-- [How it works](#how-it-works)
-- [Features](#features)
-- [Quick Start](#quick-start)
-- [Voice Pipeline Setup](#voice-pipeline-setup)
-- [Admin Interface](#admin-interface)
-- [API Usage](#api-usage)
-- [Project Structure](#project-structure)
-- [What's next](#whats-next)
-- [Contributing & Security](#contributing--security)
-- [License](#license)
+<br clear="right">
+
+## What you need
+
+| | |
+|---|---|
+| **A Windows laptop** | Windows 10 or 11, 16 GB RAM, about 20 GB free disk. A graphics card helps but isn't needed. |
+| **Sparky** | The robot: an ESP32 board, microphone, amplifier and speaker, LED-matrix face, button. Parts list: [docs/sparky_shopping_list.pdf](docs/sparky_shopping_list.pdf) |
+| **A USB cable and charger** | To power Sparky, and to put the program on it |
+| **The backup zip** | Sparky's voice, its voice lines and faces, and a ready-made database. It isn't on GitHub because the repository is public; the project's owner hands it over separately. Sparky also works without it (see [step 3](#3-restore-the-backup-zip)). |
+
+## Getting started
+
+Allow about an hour the first time, mostly downloads. After that, starting Sparky is one
+double-click.
+
+### 1. Install the programs (once)
+
+Open **PowerShell** and run:
+
+```powershell
+winget install --id Git.Git --exact
+winget install --id Python.Python.3.14 --exact
+winget install --id Ollama.Ollama --exact
+winget install --id Gyan.FFmpeg --exact
+winget install --id ArduinoSA.CLI --exact      # only needed to put the program on Sparky
+```
+
+Close PowerShell and open it again, so it finds the new programs.
+
+### 2. Get the code and its packages (once)
+
+```powershell
+cd $HOME
+git clone https://github.com/ORANGElemoen/SPARKY_RAGdashboard.git
+cd SPARKY_RAGdashboard
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r deployment\requirements\voice_requirements.txt
+ollama pull qwen3.5:4b
+```
+
+The last line downloads the AI model (about 3 GB).
+
+### 3. Restore the backup zip
+
+With the server stopped, unzip the backup zip into the `SPARKY_RAGdashboard` folder, keeping its
+folder paths, so that `data\rag_database.db` ends up in place.
+
+**No backup zip?** Sparky still works. Start the server (step 4), open
+**http://127.0.0.1:8001/admin/documents/management** and upload the PDFs from
+[docs/fact-sheets/](docs/fact-sheets/) and [docs/experiments/](docs/experiments/), then run
+`.\.venv\Scripts\python.exe scripts\seed_experiments.py`. Download a stock voice with
+`.\.venv\Scripts\python.exe -m piper.download_voices en_US-hfc_female-medium --download-dir data\piper_voices`.
+Sparky's own voice, voice lines and faces only come from the zip.
+
+### 4. Start Sparky's server
+
+Double-click **`scripts\start_sparky_server.bat`**. Right-click it and choose
+*Send to > Desktop (create shortcut)* to get a desktop icon; name it **Sparky**.
+
+It switches on the laptop's hotspot, starts the AI, and opens two windows: the server log, and a
+control window that shows what is running. The first start takes a few minutes while the speech
+models download, so connect to the internet once.
+
+**Check it:** open **http://127.0.0.1:8001/admin/quick-start/view**. Each check turns green
+when it works. If the server address is `127.0.0.1`, the hotspot didn't start: see
+[Troubleshooting](#troubleshooting).
+
+### 5. Connect Sparky
+
+Follow **[docs/QUICK_START.md](docs/QUICK_START.md)** (about 10 minutes). In short: register
+Sparky on the Devices page to get its key, join the **Sparky Setup** Wi-Fi from your phone
+(password `sparky123`), and type in the laptop's hotspot name, password and the key.
+
+A Sparky that has never been programmed needs its program first: see
+[firmware/sparky/README.md](firmware/sparky/README.md).
+
+### 6. Ask a question
+
+Press Sparky's button, wait for the listening face, and ask: *"Why is the sky blue?"*
+Then try: *"Sparky, is there an experiment we could do?"*
+
+> **Important, for now:** Sparky's own microphone stopped working in November 2026. Until it is
+> replaced, the laptop's microphone hears the question instead: press Sparky's button as usual and
+> speak towards the laptop. See [docs/HANDOVER.md](docs/HANDOVER.md#sparkys-microphone-is-broken).
+
+## The pages on the laptop
+
+All on **http://127.0.0.1:8001** while the server runs:
+
+| Page | What it is for |
+|---|---|
+| `/admin` | The dashboard: AI model, language, links to everything below |
+| `/admin/quick-start/view` | Setting up a Sparky, with live checks |
+| `/admin/devices/view` | Register a Sparky and get its key |
+| `/admin/lessons/view` | The teacher's lessons: write or AI-draft a spoken lesson, see how a lesson went |
+| `/admin/experiments/view` | The hands-on experiments Sparky can guide |
+| `/admin/studio/view` | Sparky Studio: its faces and voice lines |
+| `/admin/documents/management` | The fact sheets and experiment sheets Sparky answers from |
+| `/admin/interaction-log/view` | Every question asked and what Sparky said |
+| `/ui` | Ask by typing or with the laptop's microphone, without the robot |
+
+These pages have no login, so only open the server to the internet through the ngrok route
+(see [docs/HANDOVER.md](docs/HANDOVER.md#remote-access-ngrok)).
 
 ## How it works
 
 ```
-Child speaks a question
-        │
-        ▼
-Speech-to-text (faster-whisper, local, offline)
-        │
-        ▼
-RAG tutor: answers using uploaded documents when relevant,
-falls back to general knowledge otherwise (SimpleRAGService)
-        │
-        ▼
-Text-to-speech (Piper, local, offline)
-        │
-        ▼
-Spoken answer + on-screen/LCD text, with source citations
-shown (not read aloud) when the answer came from a document
+Child presses the button and asks         Sparky (ESP32) records and sends the audio over Wi-Fi
+              │
+              ▼
+Speech to text                            faster-whisper (base, on the laptop's CPU)
+              │
+              ▼
+Find the right sheet                      sentence-transformers search over the fact and experiment sheets
+              │
+              ▼
+Write a short, friendly answer            Qwen 3.5 (4B) through Ollama; general knowledge if no sheet fits
+              │
+              ▼
+Text to speech                            Piper, with Sparky's own trained voice
+              │
+              ▼
+Sparky speaks, sentence by sentence       streamed back so it starts talking in a few seconds
 ```
 
-This is testable end-to-end from a browser tab (using your computer's own
-microphone/speakers as a stand-in). It's also been tested end-to-end against
-real ESP32 hardware ("Sparky") over local WiFi — including a branded captive
-portal for no-code WiFi onboarding — though the physical mic/amp/speaker
-circuit is still being assembled, so the hardware currently exercises the
-network/API path with a pre-recorded test file rather than a live recording.
-See [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md) for the current hardware status.
+Lessons and experiments run on top of this: the laptop keeps track of where each child is, and
+Sparky reads the next step, checks the answer, and handles "say that again", "stop" and questions
+asked half-way through.
 
-## Features
+## Where things are
 
-### Tutor behavior
-- **Hybrid answering**: grounds answers in your uploaded documents when
-  relevant, and answers from general knowledge in the same friendly tone when
-  nothing relevant has been uploaded — it never just refuses to answer a child.
-- **Kid-friendly persona**: prompts are written for a friendly, encouraging
-  STEM tutor explaining science, technology, engineering, math, biology, and
-  electricity with simple language and everyday examples.
-- **Source citations** are shown in the on-screen answer when documents were
-  used, but never read aloud in the spoken response.
-- **Multi-language, extensible**: prompt templates and response strings live
-  in `config/languages/*.yaml` (currently English and German). Adding a new
-  language is adding one file — no code changes — and it's selectable live
-  from the admin Settings page.
+| Folder | What is in it |
+|---|---|
+| `core/` | The server (FastAPI): routes in `routers/`, the tutor in `services/simple_rag_service.py`, lessons in `services/lesson_service.py` |
+| `config/` | The AI model list, and everything Sparky says, per language, in `languages/*.yaml` |
+| `firmware/sparky/` | Sparky's program (Arduino, ESP32). Test sketches in `firmware/tools/` |
+| `hardware/` | The circuit (`circuit/`, KiCad) and the 3D-printed body (`cad/`, STL files ready to print) |
+| `docs/` | Guides, the build and wiring guides, the fact sheets and experiment sheets, the report |
+| `scripts/` | The start script, backup, tests of the microphone and board, evaluation scripts |
+| `tests/` | Automated tests: `.\.venv\Scripts\python.exe -m pytest -q` |
 
-### Voice pipeline
-- **Speech-to-text**: `faster-whisper`, fully local/offline, CPU-friendly.
-- **Text-to-speech**: `piper-tts`, fully local/offline, small ONNX voice
-  models with several English voices to choose from.
-- **Single endpoint** (`POST /api/v1/voice/query`) takes an audio recording
-  and returns transcript + answer text + spoken answer (base64 WAV) — the
-  same contract the future ESP32 firmware will call.
+## Guides
 
-### Document handling
-- Upload PDF, DOCX, TXT, MD, or CSV files; automatic chunking and embedding
-  via sentence-transformers, stored in SQLite with FAISS/numpy-based vector
-  search.
-- Admin document manager with configurable content filters (nothing is
-  auto-flagged by default — you define your own keyword rules if you want
-  any).
+| | |
+|---|---|
+| **[docs/HANDOVER.md](docs/HANDOVER.md)** | **Start here if you are taking over the project:** what works, what doesn't, what is kept outside GitHub |
+| [docs/QUICK_START.md](docs/QUICK_START.md) | Connecting a Sparky, for a teacher |
+| [docs/NEW_MACHINE.md](docs/NEW_MACHINE.md) | Moving Sparky to another laptop, with or without Docker |
+| [firmware/sparky/README.md](firmware/sparky/README.md) | Putting the program on Sparky |
+| [docs/sparky_build_guide.pdf](docs/sparky_build_guide.pdf), [docs/sparky_wiring_guide.pdf](docs/sparky_wiring_guide.pdf) | Building a Sparky |
+| [docs/PROTOCOL.md](docs/PROTOCOL.md) | How Sparky and the laptop talk to each other |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | The server's API |
+| [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md), [CLAUDE.md](CLAUDE.md) | Developer notes: design decisions and bugs fixed along the way |
 
-### Admin interface
-- Model switching between installed Ollama models, with live availability
-  checks.
-- Language selection (see above).
-- Document management: view, analyze, filter, and clean up uploaded
-  documents.
-- Database configuration (SQLite by default; PostgreSQL/MySQL supported).
+## Troubleshooting
 
-## Quick Start
-
-### Prerequisites
-- Python 3.10+ (developed against 3.14)
-- [Ollama](https://ollama.com/download), with at least one model pulled
-  (the default is `ollama pull qwen3.5:4b`)
-
-### 1. Install
-
-```bash
-git clone <this-repository-url>
-cd open-source-rag-system
-
-pip install -r requirements.txt
-```
-
-### 2. Run
-
-```bash
-python simple_api.py
-# → http://127.0.0.1:8001/ui     (main UI: Text Chat + Voice Chat tabs)
-# → http://127.0.0.1:8001/admin  (model management, language settings)
-```
-
-### 3. Upload documents and ask questions
-
-Open the UI, upload a few PDFs (textbooks, guides, whatever you want the
-tutor grounded in), then either type a question in the **Text Chat** tab or
-hold the record button in the **Voice Chat** tab and ask out loud.
-
-## Voice Pipeline Setup
-
-Voice support is an optional layer on top of the core system — install it
-separately:
-
-```bash
-pip install -r deployment/requirements/voice_requirements.txt
-
-# Download a text-to-speech voice (one-time; several are available, see
-# https://github.com/rhasspy/piper/blob/master/VOICES.md)
-python -m piper.download_voices en_US-hfc_female-medium --download-dir data/piper_voices
-```
-
-The speech-to-text model (`faster-whisper`, size configurable via the
-`WHISPER_MODEL_SIZE` env var, default `base`) downloads automatically on
-first use. The TTS voice is Sparky's own (`en_US-sparky-medium`) when that model is in
-`data/piper_voices/`, otherwise `en_US-hfc_female-medium`; set the `PIPER_VOICE` env var to
-choose another.
-
-Both models are loaded once per server process and kept in memory — the
-first voice request after a restart will be slower than subsequent ones
-while they load.
-
-## Admin Interface
-
-Visit `/admin` for:
-- **Model management** — switch between installed Ollama models, install new
-  ones, see live availability.
-- **Language settings** — pick the active response language; add new ones by
-  dropping a file in `config/languages/`.
-
-Visit `/admin/documents/management` for:
-- **Content analysis** — categorize and flag documents using your own
-  configurable keyword rules (`config/document_filters.yaml`).
-- **Cleanup tools** — remove documents matching your filter criteria, with a
-  dry-run mode.
-
-## API Usage
-
-```bash
-# Ask a text question
-curl -X POST "http://localhost:8001/api/v1/query" \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What is electricity?"}'
-
-# Ask a voice question (send an audio file, get transcript + text + spoken answer back)
-curl -X POST "http://localhost:8001/api/v1/voice/query" \
-  -F "audio=@question.webm"
-
-# Upload a document
-curl -X POST "http://localhost:8001/api/v1/documents" \
-  -F "file=@textbook.pdf"
-
-# Health check
-curl "http://localhost:8001/health"
-```
-
-Note: state-changing requests (POST/PUT/DELETE) require a CSRF token —
-fetch one from `GET /api/v1/csrf-token` and send it as the `X-CSRF-Token`
-header. The web UI handles this automatically.
-
-## Project Structure
-
-```
-open-source-rag-system/
-├── core/
-│   ├── main.py                    # FastAPI app, security headers, CSRF, router registration
-│   ├── routers/
-│   │   ├── query.py               # POST /api/v1/query (text) + get_rag_service DI
-│   │   ├── voice.py               # POST /api/v1/voice/query (STT -> RAG -> TTS)
-│   │   ├── documents.py           # Upload, list, download, chunk retrieval
-│   │   ├── admin.py               # Model/language/device/database admin endpoints
-│   │   ├── device_auth.py         # X-Device-Key resolution for hardware clients
-│   │   └── document_manager.py    # Document content analysis/cleanup
-│   ├── services/
-│   │   ├── simple_rag_service.py  # Core tutor logic: search, prompt, answer, language
-│   │   ├── voice_service.py       # faster-whisper (STT) + piper (TTS), lazy singletons
-│   │   └── document_service.py    # Upload validation, chunking, embeddings
-│   ├── repositories/              # Data access layer (SQLite-backed)
-│   ├── di/                        # Dependency injection container/service config
-│   ├── ollama_client.py           # Ollama integration
-│   └── templates/                 # Admin dashboard, devices, interaction log, diagnostics
-├── static/
-│   ├── index.html                 # Main UI (Text Chat + Voice Chat tabs)
-│   └── voice_samples/             # Sample TTS clips for voice comparison
-├── config/
-│   ├── llm_config.yaml            # Ollama model catalog + default model
-│   ├── language_config.yaml       # Active response language
-│   ├── languages/                 # Prompt templates + strings, one file per language
-│   └── document_filters.yaml      # Admin document-filter keyword config
-├── data/
-│   ├── storage/                   # Uploaded documents (gitignored)
-│   ├── piper_voices/              # Downloaded TTS voice models (gitignored)
-│   └── rag_database.db            # SQLite database (gitignored)
-├── deployment/requirements/
-│   ├── simple_requirements.txt    # Core dependencies
-│   └── voice_requirements.txt     # Optional: faster-whisper, piper-tts
-├── docs/                          # Project docs (incl. PROJECT_HANDOFF.md, PROTOCOL.md), Sparky hardware PDFs
-├── hardware/                      # SKiDL/KiCad circuit files (hardware/circuit/) + enclosure CAD exports (hardware/cad/)
-├── scripts/                       # One-off generator/helper scripts (not part of the running app)
-└── simple_api.py                  # Entry point
-```
-
-## What's next
-
-ESP32 hardware bring-up ("Sparky") is underway: WiFi captive portal onboarding
-and the network/device-auth path to this backend are both working against real
-hardware. What's left is assembling the physical audio circuit (INMP441 mic,
-MAX98357A amp, speaker) and the enclosure. See
-[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md) for full details on the current
-state, recent fixes, and known rough edges.
-
-## Contributing & Security
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup/PR notes and
-[SECURITY.md](SECURITY.md) for the security model and how to report a
-vulnerability.
+| Problem | Fix |
+|---|---|
+| The hotspot doesn't switch on, or the quick-start page says the server is on `127.0.0.1` | Disconnect the laptop from any phone hotspot or other Wi-Fi (leave Wi-Fi on), close the server window, and start Sparky again. If it still fails: *Settings > Network & internet > Mobile hotspot*, set *Band* to 2.4 GHz. |
+| Sparky shows its Wi-Fi face and never connects | The laptop's hotspot is off, or Sparky has the wrong address or key: hold the button while plugging it in, and set it up again. |
+| Every answer is general knowledge, or speech recognition fails | Windows *Smart App Control* may be blocking the AI libraries: *Windows Security > App & browser control > Smart App Control*. See [docs/HANDOVER.md](docs/HANDOVER.md#known-problems). |
+| Sparky can't answer at all | Ollama isn't running, or the model isn't pulled: run `ollama list` and check `qwen3.5:4b` is there. |
+| More | [docs/HANDOVER.md](docs/HANDOVER.md#known-problems) |
 
 ## License
 
-MIT License - see [LICENSE](./LICENSE) for details.
+MIT, see [LICENSE](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Security model and
+reporting a problem: [SECURITY.md](SECURITY.md).

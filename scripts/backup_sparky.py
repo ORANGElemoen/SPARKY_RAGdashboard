@@ -16,6 +16,10 @@ somewhere off this laptop. To restore, see docs/NEW_MACHINE.md.
 
     python scripts/backup_sparky.py                     # writes to backups/
     python scripts/backup_sparky.py --to D:/somewhere
+    python scripts/backup_sparky.py --handover          # for handing Sparky to someone else
+
+--handover leaves out .env (it holds your own Gemini API key) and local_config.h (your own
+internet address), and names the zip sparky_handover_<date>.zip.
 """
 import argparse
 import sqlite3
@@ -59,13 +63,16 @@ def git_commit(root: Path) -> str:
         return "unknown"
 
 
-def create_backup(root: Path, out_dir: Path) -> tuple:
-    """Write the zip, returning (zip path, row counts, missing items). Raises if the database is missing."""
+def create_backup(root: Path, out_dir: Path, handover: bool = False) -> tuple:
+    """Write the zip, returning (zip path, row counts, missing items). Raises if the database is missing.
+
+    handover leaves out this computer's own private settings (OPTIONAL_FILES).
+    """
     if not (root / DATABASE).exists():
         raise FileNotFoundError(f"No database at {root / DATABASE}")
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    final = out_dir / f"sparky_backup_{stamp}.zip"
+    final = out_dir / f"sparky_{'handover' if handover else 'backup'}_{stamp}.zip"
     partial = final.with_suffix(".zip.partial")
     missing = []
     try:
@@ -87,11 +94,13 @@ def create_backup(root: Path, out_dir: Path) -> tuple:
                     z.write(root / rel, rel.as_posix())
                 else:
                     missing.append(rel.as_posix())
-            for rel in OPTIONAL_FILES:
+            for rel in ([] if handover else OPTIONAL_FILES):
                 if (root / rel).exists():
                     z.write(root / rel, rel.as_posix())
 
             lines = [f"created: {stamp}", f"git commit: {git_commit(root)}"]
+            if handover:
+                lines.append("handover copy: .env and firmware/sparky/local_config.h left out")
             lines += [f"{table}: {count}" for table, count in counts.items()]
             lines += [f"missing: {item}" for item in missing]
             z.writestr("BACKUP_INFO.txt", "\n".join(lines) + "\n")
@@ -109,9 +118,11 @@ def create_backup(root: Path, out_dir: Path) -> tuple:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Back up Sparky's private data into one zip.")
     parser.add_argument("--to", type=Path, default=ROOT / "backups", help="folder for the zip (default: backups/)")
+    parser.add_argument("--handover", action="store_true",
+                        help="leave out .env and local_config.h (your own keys and address), to hand Sparky over")
     args = parser.parse_args()
     try:
-        path, counts, missing = create_backup(ROOT, args.to)
+        path, counts, missing = create_backup(ROOT, args.to, handover=args.handover)
     except (OSError, RuntimeError, sqlite3.Error) as e:
         print(f"Backup failed: {e}", file=sys.stderr)
         return 1
