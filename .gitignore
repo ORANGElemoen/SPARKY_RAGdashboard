@@ -214,6 +214,7 @@ data/voice_audition/
 data/processing_queue.json
 config/learner_config.yaml
 data/voice_recordings/
+data/laptop_mic.on
 data/studio/
 data/fake_sparky/
 firmware/sparky_hw_test/voice_sample.h
@@ -225,3 +226,20 @@ backups/
 # Private content copied in to build the Docker image, and its ngrok login
 .docker-seed/
 docker/secrets/
+
+# AI declaration: university forms and the filled-in declaration (name, student number)
+docs/ai_declaration/
+
+# Poster: NWU template and the filled-in poster (name, student number)
+docs/poster/
+docs/presentation/
+
+# Private report material: drafts, supervisor feedback, the Overleaf source and other
+# students' reports used for reference. The final report is in docs/report/.
+project report/
+docs/old reports/
+SPARKY_Report_Overleaf.zip
+*.sc.bak
+
+# The live microphone view's raw log (5 MB of numbers, rewritten on every run)
+data/test_results/mic_live.log
