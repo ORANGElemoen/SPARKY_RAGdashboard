@@ -26,6 +26,7 @@ from .routers import (
     device_pack,
     document_manager,
     documents,
+    experiments,
     lessons,
     llm,
     metrics,
@@ -164,6 +165,11 @@ async def lifespan(app: FastAPI):
 
         asyncio.create_task(asyncio.to_thread(lambda: OllamaClient().preload_model()))
         asyncio.create_task(_warm_up_voice_and_search())
+
+        # Laptop microphone in place of a board's own, while data/laptop_mic.on exists (core/services/relay_mic.py)
+        from .services.relay_mic import laptop_mic
+
+        laptop_mic.start_watching()
 
         # Initialize security
         logger.info("Initializing security systems...")
@@ -446,6 +452,7 @@ app.include_router(async_processing.router)
 app.include_router(voice.router)
 app.include_router(studio.router)
 app.include_router(lessons.router)
+app.include_router(experiments.router)
 app.include_router(device_pack.router)
 if PROGRESS_ROUTER_AVAILABLE:
     app.include_router(progress.router)
