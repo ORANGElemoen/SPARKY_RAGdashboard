@@ -13,3 +13,5 @@ av<19
 
 # Text-to-speech (runs fully offline, small ONNX voice models)
 piper-tts>=1.2.0,<2.0.0
+# Laptop microphone in place of a board's own (core/services/relay_mic.py), optional
+sounddevice

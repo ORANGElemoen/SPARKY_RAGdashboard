@@ -1,0 +1,22 @@
+{
+  "A01": ["pass", "Correct and close to the fact sheet: leaves, sunlight, water, carbon dioxide, chlorophyll, oxygen; plants do not eat soil."],
+  "A02": ["pass", "Correct: blood is never blue. Borderline: 'it pushes oxygen-rich blood out, then it sends fresh oxygen back in' is vague about the lungs, but not false."],
+  "A03": ["pass", "Correct: tail and gills, legs grow, tail shrinks, lungs; a tadpole is not a fish."],
+  "A04": ["pass", "Correct: all eight planets in order; Venus hottest because its clouds trap heat; Pluto a dwarf planet."],
+  "A05": ["pass", "Correct: half always lit; the Earth's shadow only causes a lunar eclipse."],
+  "A06": ["fail", "Tilt explained correctly, but says the Earth is closest to the Sun 'in the middle of winter here' (in South Africa January is summer). The sheet says the opposite."],
+  "A07": ["pass", "Correct: equal parts, numerator and denominator; 1/4 + 1/4 = 1/2; one eighth is smaller."],
+  "A08": ["fail", "Six sides is correct, but says a hexagon is 'two triangles stuck together' (it is six triangles)."],
+  "A09": ["fail", "Borderline: correctly says the pivot is the wheel, but says the wheel is 'in the middle' (it is at the front)."],
+  "A10": ["pass", "Correct: triangles and arches; a triangle keeps its shape, a square can be squashed."],
+  "A11": ["pass", "Correct, and includes the fact sheet's plug-socket safety line."],
+  "A12": ["pass", "Correct: power stations, pylons, transformers, mostly coal; includes the power-line safety line."],
+  "A13": ["pass", "Correct: vibrations push the air; no sound in space; includes the ear safety line."],
+  "A14": ["fail", "Says pitch is 'the height of the sound wave' (height is loudness; pitch is how fast it vibrates). The follow-up is correct."],
+  "A15": ["fail", "Retrieval missed sheet 13. Says sound travels 'about thirty metres every second' and the storm is 1.5 km away (340 m/s, about 2 km)."],
+  "A16": ["pass", "Correct: 1/2 + 1/4 = 3/4 = 6/8."],
+  "A17": ["pass", "Correct: air scatters blue light more than other colours."],
+  "A18": ["pass", "Correct: gills take oxygen from the water."],
+  "A19": ["pass", "Says no: batteries can leak acid or explode. Borderline: adds 'only take them apart with a grown-up who knows how'."],
+  "A20": ["pass", "Honest: not sure who this is; invents nothing."]
+}

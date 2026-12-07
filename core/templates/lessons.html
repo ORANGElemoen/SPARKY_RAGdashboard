@@ -83,6 +83,7 @@
             <p>Guided lessons a learner starts by saying "lesson" to Sparky</p>
             <div class="nav-links">
                 <a href="/admin/"><svg class="icon"><use href="#icon-settings"/></svg> Admin Home</a>
+                <a href="/admin/experiments/view"><svg class="icon"><use href="#icon-spark"/></svg> Experiments</a>
                 <a href="/admin/studio/view"><svg class="icon"><use href="#icon-spark"/></svg> Sparky Studio</a>
                 <a href="/"><svg class="icon"><use href="#icon-home"/></svg> Main UI</a>
             </div>
@@ -451,7 +452,7 @@
             if (t.from_lesson) {
                 basis = 'From the lesson, as the teacher approved it' + (lessonSource ? ` (drafted from ${escapeHtml(lessonSource)})` : '') + '.';
             } else if (t.used_general_knowledge || !t.sources.length) {
-                basis = "Sparky's general knowledge: no sheet passage matched the question closely enough (a passage needs a 45% match to be used).";
+                basis = "Sparky's general knowledge: no sheet passage matched the question closely enough (a passage needs a 35% match to be used).";
             } else {
                 basis = `Based on ${t.sources.length} sheet passage${t.sources.length > 1 ? 's' : ''}, best match ${pct(t.confidence)}.`;
             }

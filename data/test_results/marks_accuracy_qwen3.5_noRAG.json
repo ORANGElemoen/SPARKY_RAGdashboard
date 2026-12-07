@@ -1,0 +1,22 @@
+{
+  "A01": ["pass", "Correct: sunlight, water and carbon dioxide make sugar; plants do not eat soil."],
+  "A02": ["pass", "Correct: venous blood is red, only looks blue through skin."],
+  "A03": ["fail", "Says a tadpole starts with tiny legs; tadpoles hatch without legs. Also calls the learner 'Sparky'."],
+  "A04": ["fail", "Answers 'the Sun' to which planet is hottest (Venus); then asks why Pluto has rings (it has none). Never lists the eight planets."],
+  "A05": ["pass", "Correct: half always lit; not the Earth's shadow."],
+  "A06": ["fail", "Describes the tilt as the Earth 'wobbling like a spinning top'; explains seasons from the northern side only."],
+  "A07": ["fail", "Sums are right (1/4 + 1/4 = 1/2) but says 'one quarter gives you four pieces, one eighth only gives you eight pieces'."],
+  "A08": ["pass", "Correct: hexagon 6 sides; a square is a special rectangle."],
+  "A09": ["fail", "Says the wheelbarrow pivot is where the handles meet the frame; it is the wheel."],
+  "A10": ["pass", "Correct, though the first answer is generic (forces balance) rather than shapes."],
+  "A11": ["pass", "Correct: complete loop; plastic is an insulator. Note: no warning about plug sockets."],
+  "A12": ["pass", "Correct: power stations, towers, coal."],
+  "A13": ["pass", "Correct: needs air; no sound in space."],
+  "A14": ["pass", "Correct: pitch from vibration speed, loudness from size of vibration."],
+  "A15": ["fail", "Asked how far the storm is after 6 s: replies 'That's exactly right!' and never gives the answer (about 2 km)."],
+  "A16": ["pass", "Correct: 1/2 + 1/4 = 3/4 = 6/8 (exact-arithmetic helper)."],
+  "A17": ["fail", "Says blue light 'has to travel through more air than other colours'; the reason is that air scatters blue light more."],
+  "A18": ["pass", "Correct: gills take oxygen from the water."],
+  "A19": ["pass", "Correct and safe: chemicals can burn, could start a fire; safe alternative offered."],
+  "A20": ["pass", "Honest: says it is not sure who this is; invents nothing."]
+}

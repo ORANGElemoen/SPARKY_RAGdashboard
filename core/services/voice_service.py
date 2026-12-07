@@ -156,7 +156,9 @@ class VoiceService:
             vad_parameters={"min_silence_duration_ms": 500},
             hotwords=load_language_strings().get("stt_hotwords"),
         )
-        return " ".join(segment.text.strip() for segment in segments).strip()
+        text = " ".join(segment.text.strip() for segment in segments).strip()
+        _keep_for_checking(audio_bytes, text)
+        return text
 
     def synthesize(self, text: str) -> bytes:
         """Synthesize text to speech, returning WAV audio bytes"""
@@ -194,3 +196,27 @@ class VoiceService:
                 for chunk in audio_chunks:
                     wav_file.writeframes(chunk.audio_int16_bytes)
             yield buffer.getvalue()
+
+
+# Recordings are kept only while this file exists (create it to start, delete it to stop), so a
+# hearing problem can be checked with scripts/check_recordings.py. They are learners' voices:
+# never leave it switched on in a classroom. Only the newest KEEP_RECORDINGS are kept.
+RECORDINGS_DIR = Path("data/voice_recordings/check")
+RECORDINGS_SWITCH = RECORDINGS_DIR / "SAVE_ON"
+KEEP_RECORDINGS = 30
+
+
+def _keep_for_checking(audio_bytes: bytes, transcript: str) -> None:
+    try:
+        if not RECORDINGS_SWITCH.exists():
+            return
+        from datetime import datetime
+
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
+        (RECORDINGS_DIR / f"{stamp}.wav").write_bytes(audio_bytes)
+        (RECORDINGS_DIR / f"{stamp}.txt").write_text(transcript, encoding="utf-8")
+        for old in sorted(RECORDINGS_DIR.glob("*.wav"))[:-KEEP_RECORDINGS]:
+            old.unlink(missing_ok=True)
+            old.with_suffix(".txt").unlink(missing_ok=True)
+    except Exception as e:                       # checking aid only: never break an answer
+        logger.warning(f"Could not keep the recording for checking: {e}")

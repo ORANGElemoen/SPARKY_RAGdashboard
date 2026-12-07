@@ -67,3 +67,20 @@ def test_missing_database_fails_without_leaving_a_zip(tmp_path):
     with pytest.raises(FileNotFoundError):
         backup_sparky.create_backup(tmp_path, tmp_path / "out")
     assert not (tmp_path / "out").exists()
+
+
+def test_handover_copy_leaves_out_this_computers_keys(tmp_path):
+    root = tmp_path / "project"
+    make_project(root)
+    (root / ".env").write_text("GEMINI_API_KEY=secret")
+    (root / "firmware/sparky").mkdir(parents=True)
+    (root / "firmware/sparky/local_config.h").write_text('#define SPARKY_INTERNET "x"')
+
+    path, _, _ = backup_sparky.create_backup(root, tmp_path / "out", handover=True)
+
+    assert path.name.startswith("sparky_handover_")
+    names = zipfile.ZipFile(path).namelist()
+    assert ".env" not in names and "firmware/sparky/local_config.h" not in names
+    assert "data/rag_database.db" in names and "data/piper_voices/en_US-sparky-medium.onnx" in names
+    full, _, _ = backup_sparky.create_backup(root, tmp_path / "full")
+    assert ".env" in zipfile.ZipFile(full).namelist()           # a normal backup still keeps them

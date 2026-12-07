@@ -741,6 +741,74 @@ async def devices_page(request: Request):
     return templates.TemplateResponse("devices.html", {"request": request})
 
 
+HOTSPOT_ADDRESS = "192.168.137.1"  # Windows Mobile Hotspot's fixed address
+
+
+def _server_addresses():
+    """Where a Sparky on the network can reach this server, and whether it can at all.
+
+    start_sparky_server.bat binds to the hotspot address, or falls back to 127.0.0.1,
+    which no board can reach; that fallback is the most common reason set-up fails.
+    """
+    import os
+    import socket
+
+    host = os.getenv("API_HOST", "0.0.0.0")
+    port = os.getenv("API_PORT", "8001")
+    if host in ("127.0.0.1", "localhost"):
+        return {"bound_to": host, "reachable_by_devices": False, "addresses": []}
+    if host not in ("0.0.0.0", "::"):
+        return {"bound_to": host, "reachable_by_devices": True,
+                "addresses": [f"http://{host}:{port}"]}
+    ips = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ips.add(info[4][0])
+    except OSError:
+        pass
+    ips.discard("127.0.0.1")
+    ordered = sorted(ips, key=lambda ip: (ip != HOTSPOT_ADDRESS, ip))
+    return {"bound_to": host, "reachable_by_devices": bool(ordered),
+            "addresses": [f"http://{ip}:{port}" for ip in ordered]}
+
+
+@router.get("/quick-start/status")
+async def quick_start_status():
+    """Live checks for the quick-start page: server address, AI model, devices."""
+    try:
+        from ..repositories.factory import RepositoryFactory
+
+        ollama_health = OllamaClient().health_check()
+        rag_repo = RepositoryFactory.create_production_repository()
+        devices = await rag_repo.devices.list_devices()
+        return {
+            "server": _server_addresses(),
+            "ai_model": {
+                "available": ollama_health.get("available", False),
+                "model": ollama_health.get("model"),
+            },
+            "devices": [
+                {
+                    "id": d.id,
+                    "name": d.name,
+                    "revoked": bool(d.revoked_at),
+                    "last_seen_at": d.last_seen_at,
+                }
+                for d in devices
+            ],
+        }
+    except Exception as e:
+        logger.error(f"Error getting quick-start status: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/quick-start/view", response_class=HTMLResponse)
+async def quick_start_page(request: Request):
+    """Step-by-step set-up page with live checks, for a teacher setting up a Sparky."""
+    return templates.TemplateResponse("quick_start.html", {"request": request})
+
+
+
 @router.get("/diagnostics")
 async def get_diagnostics():
     """System health snapshot for the diagnostics admin page.

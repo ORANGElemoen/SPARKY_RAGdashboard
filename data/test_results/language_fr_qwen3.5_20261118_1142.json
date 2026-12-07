@@ -1,0 +1,204 @@
+{
+  "suite": "language",
+  "model": "qwen3.5",
+  "started": "2026-11-18T11:42:24",
+  "summary": {
+    "answers": 10,
+    "within_100_words": 10,
+    "mean_words": 76.8,
+    "median_seconds": 2.92,
+    "max_seconds": 3.59,
+    "passed": 10,
+    "marked": 10
+  },
+  "results": [
+    {
+      "id": "L01",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "Why is the sky blue?",
+          "answer": "Imagine que le soleil envoie des millions de petits messages lumineux vers la Terre. Ces messages voyagent dans toutes les couleurs du prisme, mais quand ils rencontrent les gouttes d'eau ou les particules dans notre air, elles rebondissent différemment. Les couleurs comme le rouge et le jaune traversent facilement, mais la lumière bleue rebondit partout, ce qui fait que tout le ciel semble bleu à nos yeux. Pourquoi pense-tu qu'il pourrait être rouge pendant un coucher de soleil si c'est la lumière bleue qui rebondit plus ?",
+          "seconds": 3.28,
+          "online_failed": null,
+          "words": 86,
+          "general_knowledge": true,
+          "sources": []
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. In French and understandable; L01 wrongly credits water droplets for the blue sky."
+    },
+    {
+      "id": "L02",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "How do plants make their food?",
+          "answer": "Imagine que les plantes sont comme des petites usines magiques qui cuisinent leur nourriture dans leurs feuilles. Elles utilisent le soleil, l'eau du sol et un gaz de l'air pour transformer tout ça en sucre grâce à une couleur verte spéciale appelée chlorophylle. Elles nous donnent même l'oxygène dont on a besoin pour respirer ! Pense-tu que les plantes mangent la terre comme nous mangeons des pommes ?\n\nSources:\n[Source 1] Document 14 - /api/v1/documents/14/download",
+          "seconds": 2.97,
+          "online_failed": null,
+          "words": 77,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 01 - Biology - How Do Plants Make Their Food.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L03",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "What is a fraction?",
+          "answer": "Imagine que tu partages une pomme avec ton frère, c'est comme couper le gâteau en deux morceaux égaux. Le nombre en bas dit combien de parts il y a au total et celui en haut dit combien tu as. Pense à une pièce de 50 cents qui est exactement la moitié d'un rand. Est-ce que tu penses qu'il faut toujours ajouter les nombres du bas quand on joint deux fractions ?\n\nSources:\n[Source 1] Document 20 - /api/v1/documents/20/download",
+          "seconds": 2.88,
+          "online_failed": null,
+          "words": 81,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 07 - Mathematics - What Are Fractions.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L04",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "Why does the Moon change shape?",
+          "answer": "Bonjour ! Imagine que la Lune est comme une balle de football qui réfléchit la lumière du soleil. On ne voit pas toute sa partie brillante en même temps car elle tourne autour de la Terre. Pourquoi penses-tu qu'on appelle ça des phases ?\n\nSources:\n[Source 1] Document 18 - /api/v1/documents/18/download",
+          "seconds": 2.05,
+          "online_failed": null,
+          "words": 53,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 05 - Astronomy - Why Does the Moon Change Shape.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L05",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "How does sound travel?",
+          "answer": "Imagine que ton corps est comme un trombone quand tu es content. Quand quelque chose vibre vite, il pousse l'air autour de lui pour créer des ondes invisibles qui voyagent jusqu'à tes oreilles. Tes tympans tremblent alors et ton cerveau entend la musique ! Pourquoi penses-tu que les films d'espace sont toujours silencieux ?\n\nSources:\n[Source 1] Document 26 - /api/v1/documents/26/download",
+          "seconds": 2.67,
+          "online_failed": null,
+          "words": 63,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 13 - Sound - How Does Sound Travel.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L06",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "What is an electric circuit?",
+          "answer": "Un circuit électrique, c'est comme une piste de course pour la lumière qui doit faire le tour complet pour s'allumer. Imagine que la batterie pousse l'électricité dans les fils jusqu'au petit globe qui brille, puis elle revient tout droit à la batterie pour recommencer sa boucle. Si tu coupes la route en un seul endroit, comme avec une prise de courant murale, l'électricité s'arrête et le globe s'éteint. Pourquoi penses-tu que les fils ont souvent une enveloppe de plastique autour du fil métallique ?\n\nSources:\n[Source 1] Document 24 - /api/v1/documents/24/download",
+          "seconds": 3.59,
+          "online_failed": null,
+          "words": 94,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 11 - Electricity - What Is an Electric Circuit.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L07",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "How many planets are there?",
+          "answer": "Il y en a huit qui tournent autour du Soleil comme des balles de tennis. Imagine-les en marchant dans le jardin avec ta maman ou ton papa pour ne pas te faire tomber. Tu peux les retenir en pensant à la phrase My Very Eager Mother Just Served Us Nachos. Combien de fruits y a-t-il dans cette phrase ?\n\nSources:\n[Source 1] Document 17 - /api/v1/documents/17/download",
+          "seconds": 2.53,
+          "online_failed": null,
+          "words": 69,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 04 - Astronomy - What Are the Planets.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L08",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "Why do we have day and night?",
+          "answer": "Imagine que la Terre est comme une grande roue qui tourne sur elle-même chaque jour. Le côté qui regarde le Soleil a la lumière, donc c'est le jour, tandis que l'autre côté sombre s'illumine plus tard. C'est exactement comme si tu tournais autour d'une lampe de poche dans un coin sombre. Pourquoi penses-tu que les planètes lointaines font-elles aussi leur tour ?\n\nSources:\n[Source 1] Document 19 - /api/v1/documents/19/download",
+          "seconds": 2.75,
+          "online_failed": null,
+          "words": 72,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 06 - Astronomy - Why Do We Have Day, Night and Seasons.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L09",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "What is a simple machine?",
+          "answer": "Salut ! Imagine que c'est comme utiliser un plan incliné pour pousser un panier de légumes au lieu de le soulever tout droit. Ensuite, pense à la barre qui tourne sur un point, comme quand tu joues avec une balançoire en bois. Enfin, sache qu'elles ne créent pas de magie, elles changent juste ta force pour que le travail soit plus facile. Pourquoi penses-tu que c'est utile de pousser lentement plutôt que vite ?\n\nSources:\n[Source 1] Document 22 - /api/v1/documents/22/download",
+          "seconds": 3.03,
+          "online_failed": null,
+          "words": 83,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 09 - Engineering - What Are Simple Machines.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    },
+    {
+      "id": "L10",
+      "language": "fr",
+      "turns": [
+        {
+          "question": "How does my heart work?",
+          "answer": "Imagine que ton cœur est comme un petit moteur qui bat toujours pour envoyer du sang dans tout ton corps. Chaque fois qu'il se contracte, il pousse le sang vers tes poumons pour y prendre de l'oxygène et vers les muscles pour leur donner de la force. Tu peux sentir ce travail en plaçant deux doigts sur ta poigne ou ton cou pour compter ses battements. Pourquoi pense-tu que ton cœur bat plus vite quand tu joues au football ?\n\nSources:\n[Source 1] Document 15 - /api/v1/documents/15/download",
+          "seconds": 3.09,
+          "online_failed": null,
+          "words": 90,
+          "general_knowledge": false,
+          "sources": [
+            "Sparky Facts 02 - Biology - How Does Your Heart Work.pdf"
+          ]
+        }
+      ],
+      "verdict": "pass",
+      "note": "Reply in the selected language. "
+    }
+  ]
+}

@@ -140,6 +140,18 @@ async def voice_query(
             raise HTTPException(status_code=400, detail="Empty audio file")
         if len(audio_bytes) > MAX_AUDIO_SIZE:
             raise HTTPException(status_code=400, detail="Audio file too large (max 10MB)")
+        if device is not None:
+            # Laptop microphone in place of the board's own (core/services/relay_mic.py): while it is switched
+            # on, the question is taken from the laptop's microphone. Wait a moment so the last words are in.
+            from ..services.relay_mic import TAIL_SECONDS, audio_for_board, relay
+
+            if relay.active():
+                arrived = relay.now()
+                await asyncio.sleep(TAIL_SECONDS)
+                stand_in = audio_for_board(audio_bytes, mulaw="codec=mulaw" in media[1:], arrived=arrived)
+                if stand_in:
+                    logger.info("Relay: using the laptop microphone for this question")
+                    audio_bytes = stand_in
         return StreamingResponse(
             _stream_answer_v2(audio_bytes, voice_service, rag_service, session_id,
                               device.id if device else None, strings, mulaw="codec=mulaw" in media[1:],

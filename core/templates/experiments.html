@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiments - Sparky Admin</title>
+    <link rel="icon" type="image/png" href="/static/images/sparky/icon.png">
+    <link rel="stylesheet" href="/static/theme.css">
+    <style>
+        body { padding: var(--space-6); }
+        .admin-container { max-width: 1200px; margin: 0 auto; background: var(--color-surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+        .admin-header { background: linear-gradient(160deg, var(--color-ink) 0%, var(--color-ink-soft) 100%); color: white; padding: var(--space-8) var(--space-8) var(--space-6); text-align: center; position: relative; overflow: hidden; }
+        .admin-header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% -10%, rgba(245, 130, 31, 0.35), transparent 70%); pointer-events: none; }
+        .admin-header h1 { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); margin-bottom: var(--space-2); position: relative; }
+        .admin-header h1 .icon { color: var(--color-brand-blue); }
+        .admin-header p { opacity: 0.75; font-size: var(--text-sm); position: relative; }
+        .nav-links { margin-top: var(--space-5); display: flex; gap: var(--space-2); justify-content: center; position: relative; flex-wrap: wrap; }
+        .nav-links a { display: inline-flex; align-items: center; gap: var(--space-2); background: rgba(255,255,255,0.08); border: 1px solid var(--color-ink-border); color: white; padding: 9px 16px; border-radius: var(--radius-full); text-decoration: none; font-size: var(--text-sm); font-weight: var(--font-medium); }
+        .nav-links a:hover { background: rgba(255,255,255,0.16); color: white; }
+        .admin-content { padding: var(--space-8); }
+        h2 { font-size: var(--text-lg); margin: var(--space-8) 0 var(--space-3); }
+        .hint { color: var(--color-text-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-4); }
+        .level-banner { padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6); background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); }
+        .how-to { padding: var(--space-4); margin-bottom: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); line-height: 1.6; }
+        .how-to em { color: var(--color-text-secondary); }
+        .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-6); padding: var(--space-4); background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+        .toolbar select { width: auto; flex: 1; min-width: 200px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+        th { color: var(--color-text-tertiary); font-weight: var(--font-medium); text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.04em; }
+        tr:hover td { background: var(--color-surface-alt); }
+        tr.clickable { cursor: pointer; }
+        .empty-state, .error-state { text-align: center; padding: var(--space-8); color: var(--color-text-tertiary); }
+        .error-state { color: var(--color-danger); }
+        .badge + .badge { margin-left: 4px; }
+        .switch { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+        .switch input { width: 18px; height: 18px; cursor: pointer; }
+        .editor { display: none; margin-bottom: var(--space-6); padding: var(--space-6); border: 2px solid var(--color-brand-blue); border-radius: var(--radius-lg); }
+        .editor.show { display: block; }
+        .editor h3 { margin-bottom: var(--space-4); }
+        .field { margin-bottom: var(--space-4); }
+        .field label { display: block; font-weight: var(--font-medium); font-size: var(--text-sm); margin-bottom: var(--space-1); }
+        .field small { display: block; color: var(--color-text-tertiary); font-size: var(--text-xs); margin-top: 2px; }
+        .field textarea { min-height: 70px; }
+        .field textarea.tall { min-height: 150px; }
+        .row { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+        .row > .field { flex: 1; min-width: 220px; }
+        .checks { display: flex; gap: var(--space-4); flex-wrap: wrap; padding-top: 6px; }
+        .checks label { display: inline-flex; align-items: center; gap: 6px; font-weight: normal; }
+        .actions { display: flex; gap: var(--space-3); justify-content: flex-end; margin-top: var(--space-4); }
+        .detail { display: none; margin-top: var(--space-4); padding: var(--space-6); border: 2px solid var(--color-brand-blue); border-radius: var(--radius-lg); }
+        .detail.show { display: block; }
+        .turn { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
+        .turn .who { font-weight: var(--font-semibold); margin-right: var(--space-2); }
+        .turn .basis { margin-top: var(--space-1); font-size: var(--text-xs); color: var(--color-text-tertiary); }
+        @media (max-width: 640px) { body { padding: var(--space-3); } .admin-content { padding: var(--space-4); } }
+    </style>
+</head>
+<body>
+    <svg style="display:none" aria-hidden="true">
+      <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 2v6.5L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L15 8.5V2"/><line x1="7" y1="2" x2="17" y2="2"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 6.5h16"/><path d="M8.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v1.5"/><path d="M6.5 6.5 7.3 19a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12.5"/></symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+      <symbol id="icon-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    </svg>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><svg class="icon"><use href="#icon-flask"/></svg> Sparky Experiments</h1>
+            <p>Hands-on experiments Sparky guides step by step, started by asking for an experiment</p>
+            <div class="nav-links">
+                <a href="/admin/"><svg class="icon"><use href="#icon-settings"/></svg> Admin Home</a>
+                <a href="/admin/lessons/view"><svg class="icon"><use href="#icon-book"/></svg> Lessons</a>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <div class="level-banner" id="levelBanner">Loading...</div>
+
+            <div class="how-to">
+                <strong>How a learner does an experiment.</strong>
+                <em>"Sparky, is there an experiment we can do?"</em> Sparky names the subjects that have experiments on offer.
+                The learner picks one (<em>"electricity"</em>) and Sparky lists its experiments; the learner picks one by name.
+                Sparky says what it is, what is needed and the safety rule, and waits for <em>"start"</em>.
+                It then gives one step at a time (<em>"next"</em>, <em>"repeat"</em>, <em>"stop"</em>).
+                Any question in between, such as <em>"why is my LED not lighting up?"</em>, is answered as usual, from the
+                experiment's sheet first. After the last step Sparky says what the learner should see and why it works.
+                There is no quiz. <em>"Go back"</em> returns to the list, and <em>"no, not now"</em> leaves the experiments.
+            </div>
+
+            <h2>Add an experiment</h2>
+            <p class="hint">Choose an uploaded experiment sheet: its materials, steps, safety rule and explanation are copied
+                exactly. Check it, add what learners should see, and switch it on.</p>
+            <div class="toolbar">
+                <select id="sheet" class="input" aria-label="Sheet"></select>
+                <button id="fromSheetBtn" class="btn btn-primary"><svg class="icon"><use href="#icon-doc"/></svg> Read the sheet</button>
+                <button id="blankBtn" class="btn"><svg class="icon"><use href="#icon-plus"/></svg> Blank experiment</button>
+            </div>
+
+            <div class="editor" id="editor">
+                <h3 id="editorTitle">Experiment</h3>
+                <div class="row">
+                    <div class="field"><label for="fTitle">Title</label><input id="fTitle" class="input" maxlength="80"><small>Learners choose an experiment by saying its title, so keep it short.</small></div>
+                    <div class="field"><label for="fTopic">Subject</label><input id="fTopic" class="input" maxlength="40" list="subjects">
+                        <datalist id="subjects"><option value="Biology"><option value="Chemistry"><option value="Electricity"><option value="Energy"><option value="Forces"><option value="Astronomy"><option value="Weather"></datalist>
+                        <small>One easy word ("Which subject would you like?").</small></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>For which levels</label>
+                        <div class="checks">
+                            <label><input type="checkbox" class="fLevel" value="easy"> Easy (R-3)</label>
+                            <label><input type="checkbox" class="fLevel" value="intermediate"> Intermediate (4-6)</label>
+                            <label><input type="checkbox" class="fLevel" value="advanced"> Advanced (7+)</label>
+                        </div>
+                    </div>
+                    <div class="field"><label>Offer to learners</label>
+                        <div class="checks"><label><input type="checkbox" id="fAvailable"> Sparky may offer this experiment</label></div>
+                    </div>
+                </div>
+                <div class="field"><label for="fHook">What it is</label><textarea id="fHook" class="input" maxlength="400"></textarea><small>One or two sentences Sparky says first.</small></div>
+                <div class="field"><label for="fMaterials">What you need (one per line)</label><textarea id="fMaterials" class="input"></textarea><small>Sparky reads these as a list before the steps.</small></div>
+                <div class="field"><label for="fSteps">Steps (one per line)</label><textarea id="fSteps" class="input tall"></textarea><small>One step at a time; Sparky waits for "next" after each.</small></div>
+                <div class="field"><label for="fExpect">What you should see</label><textarea id="fExpect" class="input" maxlength="400"></textarea><small>Said after the last step, so the learner can check the result.</small></div>
+                <div class="row">
+                    <div class="field"><label for="fSafety">Safety rule</label><textarea id="fSafety" class="input" maxlength="400"></textarea><small>Said before the steps.</small></div>
+                    <div class="field"><label for="fRecap">Why it works</label><textarea id="fRecap" class="input" maxlength="400"></textarea><small>Said at the end, after what you should see.</small></div>
+                </div>
+                <div class="actions">
+                    <button id="cancelBtn" class="btn">Cancel</button>
+                    <button id="saveBtn" class="btn btn-primary">Save experiment</button>
+                </div>
+            </div>
+
+            <h2>Experiments</h2>
+            <div id="list"></div>
+
+            <h2>Experiments learners did</h2>
+            <p class="hint">Newest first. Click one to see the whole conversation, including the questions asked along the way.</p>
+            <div id="results"></div>
+            <div class="detail" id="detail"></div>
+        </div>
+    </div>
+
+    <script>
+        const LEVEL_NAMES = { easy: 'Easy (R-3)', intermediate: 'Intermediate (4-6)', advanced: 'Advanced (7+)' };
+        let editing = null;
+        let byId = {};
+
+        async function getCsrfToken() {
+            const response = await fetch('/api/v1/csrf-token');
+            return (await response.json()).csrf_token;
+        }
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+        function formatTimestamp(ts) {
+            if (!ts) return '';
+            const d = new Date(ts.includes('T') ? ts : ts.replace(' ', 'T') + 'Z');
+            return isNaN(d.getTime()) ? ts : d.toLocaleString();
+        }
+        async function send(method, url, body) {
+            const response = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': await getCsrfToken() },
+                body: body === undefined ? undefined : JSON.stringify(body),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const detail = Array.isArray(data.detail) ? data.detail.map(d => d.msg).join('; ') : data.detail;
+                throw new Error(detail || `HTTP ${response.status}`);
+            }
+            return data;
+        }
+
+        async function load() {
+            try {
+                const response = await fetch('/admin/experiments');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                document.getElementById('levelBanner').innerHTML = data.grade
+                    ? `Class grade <strong>${escapeHtml(data.grade)}</strong>, so Sparky offers the switched-on experiments marked <strong>${escapeHtml(LEVEL_NAMES[data.level] || data.level)}</strong>. Change the grade on <a href="/admin/">Admin Home</a>.`
+                    : 'No class grade is set, so Sparky offers every switched-on experiment.';
+                const sheet = document.getElementById('sheet');
+                const keep = sheet.value;
+                sheet.innerHTML = (data.documents || []).map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+                if (keep) sheet.value = keep;
+                showList(data.experiments || [], data.level);
+            } catch (error) {
+                document.getElementById('list').innerHTML = `<div class="error-state">Failed to load experiments: ${escapeHtml(error.message)}</div>`;
+            }
+            loadResults();
+        }
+
+        function showList(items, classLevel) {
+            byId = Object.fromEntries(items.map(x => [x.id, x]));
+            const box = document.getElementById('list');
+            if (!items.length) {
+                box.innerHTML = '<div class="empty-state">No experiments yet. Read one from a sheet above.</div>';
+                return;
+            }
+            const subject = (x) => (x.topic || '').trim() || 'No subject';
+            const ordered = [...items].sort((a, b) => subject(a).localeCompare(subject(b)) || a.title.localeCompare(b.title));
+            let current = null;
+            const rows = ordered.map(x => {
+                const heading = subject(x) !== current
+                    ? `<tr><td colspan="5" style="background:var(--color-surface-alt); font-weight:var(--font-semibold); padding-top:var(--space-4)">${escapeHtml(subject(x))}</td></tr>` : '';
+                current = subject(x);
+                const levels = x.levels.map(l => `<span class="badge ${l === classLevel ? 'badge-success' : ''}">${escapeHtml(LEVEL_NAMES[l] || l)}</span>`).join('');
+                const c = x.content || {};
+                const missing = c.expect ? '' : ' <span class="badge badge-warning">add what you should see</span>';
+                return `${heading}
+                    <tr>
+                        <td><strong>${escapeHtml(x.title)}</strong>${missing}</td>
+                        <td>${levels}</td>
+                        <td>${(c.materials || []).length} things needed, ${(c.steps || []).length} steps</td>
+                        <td><label class="switch"><input type="checkbox" ${x.available ? 'checked' : ''} onchange="setAvailable(${x.id}, this)"> ${x.available ? 'On offer' : 'Off'}</label></td>
+                        <td><div style="display:flex; gap: var(--space-2); justify-content: flex-end;">
+                            <button class="btn btn-sm" onclick="edit(${x.id})"><svg class="icon"><use href="#icon-edit"/></svg> Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="remove(${x.id})"><svg class="icon"><use href="#icon-trash"/></svg> Delete</button>
+                        </div></td>
+                    </tr>`;
+            }).join('');
+            box.innerHTML = `<table><thead><tr><th>Experiment</th><th>Levels</th><th>Content</th><th>Learners</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        async function loadResults() {
+            const box = document.getElementById('results');
+            try {
+                const data = await (await fetch('/admin/experiments/results')).json();
+                if (!data.results || !data.results.length) {
+                    box.innerHTML = '<div class="empty-state">No experiments done yet.</div>';
+                    return;
+                }
+                const outcome = { completed: 'Finished', stopped: 'Stopped', replaced: 'Left for something else' };
+                box.innerHTML = `<table><thead><tr><th>Started</th><th>Sparky</th><th>Experiment</th><th>Reached</th><th>Status</th></tr></thead><tbody>${
+                    data.results.map(r => `
+                    <tr class="clickable" onclick="showResult(${r.id})">
+                        <td>${escapeHtml(formatTimestamp(r.started_at))}</td>
+                        <td>${escapeHtml(r.device_name || 'Browser')}</td>
+                        <td>${escapeHtml(r.lesson_title)}</td>
+                        <td>${r.stage === 'steps' || r.stage === 'done' ? `Step ${r.step_index + 1}` : 'Not started'}</td>
+                        <td>${escapeHtml(r.finished_at ? (outcome[r.outcome] || r.outcome) : 'In progress')}</td>
+                    </tr>`).join('')}</tbody></table>`;
+            } catch (error) {
+                box.innerHTML = `<div class="error-state">Failed to load: ${escapeHtml(error.message)}</div>`;
+            }
+        }
+
+        async function showResult(id) {
+            const box = document.getElementById('detail');
+            try {
+                const d = await (await fetch(`/admin/lessons/results/${id}`)).json();
+                const turns = (d.turns || []).map(t => `
+                    <div class="turn">
+                        <div><span class="who">Learner:</span>${escapeHtml(t.question_text)}</div>
+                        <div><span class="who">Sparky:</span>${escapeHtml((t.answer_text || '').split('\n\nSources:')[0])}</div>
+                        <div class="basis">${escapeHtml(formatTimestamp(t.timestamp))} &middot; ${t.from_lesson ? 'From the experiment, as written' : (t.sources.length ? `Answered from ${escapeHtml(t.sources[0].document_name)}` : "Answered from Sparky's general knowledge")}</div>
+                    </div>`).join('') || '<div class="hint">No conversation recorded.</div>';
+                box.innerHTML = `<div style="display:flex; justify-content:space-between"><h3>${escapeHtml(d.progress.lesson_title || 'Experiment')}</h3>
+                    <button class="btn btn-sm" onclick="document.getElementById('detail').classList.remove('show')">Close</button></div>${turns}`;
+                box.classList.add('show');
+                box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (error) {
+                alert(`Couldn't load it: ${error.message}`);
+            }
+        }
+
+        async function setAvailable(id, box) {
+            try { await send('POST', `/admin/experiments/${id}/available`, { available: box.checked }); load(); }
+            catch (error) { box.checked = !box.checked; alert(`Couldn't change it: ${error.message}`); }
+        }
+
+        async function remove(id) {
+            const x = byId[id];
+            if (!confirm(`Delete the experiment "${x ? x.title : id}"? This can't be undone.`)) return;
+            try { await send('DELETE', `/admin/experiments/${id}`); if (editing && editing.id === id) closeEditor(); load(); }
+            catch (error) { alert(`Couldn't delete it: ${error.message}`); }
+        }
+
+        function openEditor(x, heading) {
+            editing = { id: x.id || null, source_document_id: x.source_document_id || null };
+            const c = x.content || {};
+            document.getElementById('editorTitle').textContent = heading;
+            document.getElementById('fTitle').value = x.title || '';
+            document.getElementById('fTopic').value = x.topic || '';
+            const levels = x.levels && x.levels.length ? x.levels : ['easy', 'intermediate', 'advanced'];
+            document.querySelectorAll('.fLevel').forEach(b => { b.checked = levels.includes(b.value); });
+            document.getElementById('fAvailable').checked = !!x.available;
+            document.getElementById('fHook').value = c.hook || '';
+            document.getElementById('fMaterials').value = (c.materials || []).join('\n');
+            document.getElementById('fSteps').value = (c.steps || []).join('\n');
+            document.getElementById('fExpect').value = c.expect || '';
+            document.getElementById('fSafety').value = c.safety || '';
+            document.getElementById('fRecap').value = c.recap || '';
+            const editor = document.getElementById('editor');
+            editor.classList.add('show');
+            editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function closeEditor() { editing = null; document.getElementById('editor').classList.remove('show'); }
+        function edit(id) { if (byId[id]) openEditor(byId[id], `Edit: ${byId[id].title}`); }
+        const lines = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+
+        document.getElementById('saveBtn').addEventListener('click', async () => {
+            const body = {
+                id: editing && editing.id,
+                source_document_id: editing && editing.source_document_id,
+                title: document.getElementById('fTitle').value.trim(),
+                topic: document.getElementById('fTopic').value.trim(),
+                levels: [...document.querySelectorAll('.fLevel:checked')].map(b => b.value),
+                available: document.getElementById('fAvailable').checked,
+                content: {
+                    hook: document.getElementById('fHook').value.trim(),
+                    materials: lines('fMaterials'),
+                    steps: lines('fSteps'),
+                    expect: document.getElementById('fExpect').value.trim(),
+                    safety: document.getElementById('fSafety').value.trim(),
+                    recap: document.getElementById('fRecap').value.trim(),
+                },
+            };
+            if (!body.title) { alert('Give the experiment a title.'); return; }
+            if (!body.content.steps.length) { alert('Add at least one step.'); return; }
+            try { await send('POST', '/admin/experiments', body); closeEditor(); load(); }
+            catch (error) { alert(`Couldn't save it: ${error.message}`); }
+        });
+        document.getElementById('fromSheetBtn').addEventListener('click', async () => {
+            try {
+                const item = await send('POST', '/admin/experiments/from-sheet', { document_id: Number(document.getElementById('sheet').value) });
+                openEditor({ ...item, available: false }, 'New experiment (from the sheet: please check it)');
+            } catch (error) { alert(error.message); }
+        });
+        document.getElementById('blankBtn').addEventListener('click', () => openEditor({}, 'New experiment'));
+        document.getElementById('cancelBtn').addEventListener('click', closeEditor);
+        load();
+    </script>
+</body>
+</html>

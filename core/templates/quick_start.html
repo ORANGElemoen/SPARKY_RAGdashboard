@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Up a Sparky - Sparky Admin</title>
+    <link rel="icon" type="image/png" href="/static/images/sparky/icon.png">
+    <link rel="stylesheet" href="/static/theme.css">
+    <style>
+        body { padding: var(--space-6); }
+        .admin-container { max-width: 1000px; margin: 0 auto; background: var(--color-surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+        .admin-header { background: linear-gradient(160deg, var(--color-ink) 0%, var(--color-ink-soft) 100%); color: white; padding: var(--space-8) var(--space-8) var(--space-6); text-align: center; position: relative; overflow: hidden; }
+        .admin-header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% -10%, rgba(245, 130, 31, 0.35), transparent 70%); pointer-events: none; }
+        .admin-header h1 { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); margin-bottom: var(--space-2); position: relative; }
+        .admin-header h1 .icon { color: var(--color-brand-blue); }
+        .admin-header p { opacity: 0.75; font-size: var(--text-sm); position: relative; }
+        .nav-links { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; position: relative; }
+        .nav-links a { display: inline-flex; align-items: center; gap: var(--space-2); background: rgba(255,255,255,0.08); border: 1px solid var(--color-ink-border); color: white; padding: 9px 16px; border-radius: var(--radius-full); text-decoration: none; font-size: var(--text-sm); font-weight: var(--font-medium); }
+        .nav-links a:hover { background: rgba(255,255,255,0.16); color: white; }
+        .admin-content { padding: var(--space-8); }
+
+        .intro { color: var(--color-text-secondary); margin-bottom: var(--space-6); line-height: 1.6; }
+
+        .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-8); }
+        .check { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-alt); font-size: var(--text-sm); }
+        .check .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; background: var(--color-border); }
+        .check.ok .dot { background: var(--color-success); }
+        .check.bad .dot { background: var(--color-danger); }
+        .check.wait .dot { background: var(--color-warning, #e0a100); }
+        .check strong { display: block; margin-bottom: 2px; }
+        .check span { color: var(--color-text-secondary); }
+
+        .step { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-5); }
+        .step-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+        .step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--color-ink); color: white; display: inline-flex; align-items: center; justify-content: center; font-weight: var(--font-semibold); flex-shrink: 0; }
+        .step.done .step-num { background: var(--color-success); }
+        .step-head h2 { font-size: var(--text-lg); margin: 0; flex: 1; }
+        .step-head .time { color: var(--color-text-tertiary); font-size: var(--text-sm); }
+        .step ol { padding-left: 1.3em; line-height: 1.7; }
+        .step li { margin-bottom: var(--space-1); }
+
+        .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin: var(--space-3) 0; }
+        .row input, .row select { flex: 1; min-width: 200px; width: auto; }
+
+        .fields { display: grid; grid-template-columns: max-content 1fr max-content; gap: var(--space-2) var(--space-3); align-items: center; margin: var(--space-4) 0; padding: var(--space-4); background: var(--color-surface-alt); border-radius: var(--radius-md); font-size: var(--text-sm); }
+        .fields .label { font-weight: var(--font-semibold); }
+        .fields code { background: var(--color-ink); color: #7ee787; padding: 4px 8px; border-radius: var(--radius-sm); word-break: break-all; user-select: all; }
+
+        .live { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-alt); border: 1px dashed var(--color-border); font-size: var(--text-sm); }
+        .live.ok { background: var(--color-success-bg); border: 1px solid var(--color-success-border); color: var(--color-success); }
+        .spinner { width: 14px; height: 14px; border: 2px solid var(--color-border); border-top-color: var(--color-brand-blue); border-radius: 50%; animation: spin 1s linear infinite; flex-shrink: 0; }
+        .live.ok .spinner { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .warn { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-danger-bg, #fdecea); border: 1px solid var(--color-danger-border, #f5c2c0); color: var(--color-danger); font-size: var(--text-sm); margin-top: var(--space-3); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+        th { color: var(--color-text-tertiary); font-weight: var(--font-medium); text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.04em; }
+
+        @media (max-width: 640px) {
+            body { padding: var(--space-3); }
+            .admin-content { padding: var(--space-4); }
+            .fields { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <svg style="display:none" aria-hidden="true">
+      <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 12a12 12 0 0 1 11-9 12 12 0 0 1-9 11l-2-2z"/><path d="M9 12H5l2-4h4"/><path d="M12 15v4l4-2v-4"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+      <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 3l3 3M14 6l2 2"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    </svg>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><svg class="icon"><use href="#icon-rocket"/></svg> Set Up a Sparky</h1>
+            <p>Step-by-step set-up with live checks. No internet needed. Allow about 15 minutes.</p>
+            <div class="nav-links">
+                <a href="/admin/"><svg class="icon"><use href="#icon-settings"/></svg> Admin Home</a>
+                <a href="/admin/devices/view"><svg class="icon"><use href="#icon-cpu"/></svg> Devices</a>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <p class="intro">You need the Sparky laptop, Sparky with its USB cable and charger, and a phone.
+            Work down the steps. The checks below update by themselves, so you can see each step working
+            before you move on.</p>
+
+            <div class="checks">
+                <div class="check" id="chkServer"><div class="dot"></div><div><strong>Server</strong><span>Checking...</span></div></div>
+                <div class="check" id="chkModel"><div class="dot"></div><div><strong>AI model</strong><span>Checking...</span></div></div>
+                <div class="check" id="chkDevice"><div class="dot"></div><div><strong>Sparky</strong><span>Not registered on this page yet</span></div></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="step" id="step1">
+                <div class="step-head"><span class="step-num">1</span><h2>Start the laptop side</h2><span class="time">2 min</span></div>
+                <ol>
+                    <li>Turn on the laptop's hotspot: <strong>Settings &gt; Network &amp; internet &gt; Mobile hotspot</strong>. Note its <strong>name</strong> and <strong>password</strong>; you will type them on the phone in step 3.</li>
+                    <li>Double-click <strong>Start Sparky</strong> on the laptop and wait until its window says the server is running.</li>
+                </ol>
+                <div class="live" id="serverLive"><div class="spinner"></div><span>Checking the server...</span></div>
+                <div class="warn" id="serverWarn" style="display:none">
+                    The server is only reachable from this laptop, so Sparky cannot find it. This happens when the
+                    hotspot was off when Start Sparky ran. Turn the hotspot on, close the Start Sparky window, and
+                    start it again.
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step" id="step2">
+                <div class="step-head"><span class="step-num">2</span><h2>Register this Sparky and get its key</h2><span class="time">1 min</span></div>
+                <p>Give this Sparky a name so you can find it later, for example <em>Grade 4 - Sparky 1</em>.</p>
+                <div class="row">
+                    <input type="text" id="deviceName" class="input" placeholder="Name for this Sparky">
+                    <button id="registerBtn" class="btn btn-primary"><svg class="icon"><use href="#icon-key"/></svg> Register</button>
+                </div>
+                <p style="font-size: var(--text-sm); color: var(--color-text-secondary)">Setting up a Sparky that is already
+                registered? Choose it here instead; you will need the key you saved when it was registered.</p>
+                <div class="row">
+                    <select id="existingDevice" class="input"><option value="">Choose a registered Sparky...</option></select>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step" id="step3">
+                <div class="step-head"><span class="step-num">3</span><h2>Connect Sparky to the laptop</h2><span class="time">5 min</span></div>
+                <ol>
+                    <li>Plug Sparky into the charger. A new Sparky says it is looking for a network.
+                        (To set one up again later, press its button <strong>5 times quickly</strong>.)</li>
+                    <li>On the phone, open the Wi-Fi settings and join <strong>Sparky Setup</strong> (password <strong>sparky123</strong>).</li>
+                    <li>A set-up page opens on the phone. If it does not, open the phone's browser and go to <strong>192.168.4.1</strong>.</li>
+                    <li>Tap <strong>Configure WiFi</strong> and fill in the boxes below, then tap <strong>Save</strong>.</li>
+                </ol>
+                <div class="fields">
+                    <span class="label">Network</span><span>The laptop hotspot's name and password (step 1)</span><span></span>
+                    <span class="label">Local server address</span><code id="fldServer">...</code><button class="btn btn-sm" data-copy="fldServer"><svg class="icon"><use href="#icon-copy"/></svg> Copy</button>
+                    <span class="label">Device key</span><code id="fldKey">Register in step 2 to see the key</code><button class="btn btn-sm" data-copy="fldKey"><svg class="icon"><use href="#icon-copy"/></svg> Copy</button>
+                    <span class="label">Internet address, Class Code</span><span>Leave as they are</span><span></span>
+                </div>
+                <div class="live" id="connectLive"><div class="spinner"></div><span>Register or choose a Sparky in step 2 first.</span></div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step" id="step4">
+                <div class="step-head"><span class="step-num">4</span><h2>Ask Sparky a question</h2><span class="time">1 min</span></div>
+                <ol>
+                    <li><strong>Hold</strong> the button on Sparky's head.</li>
+                    <li>Ask a question, for example <em>"Why is the sky blue?"</em></li>
+                    <li><strong>Let go</strong>. Sparky thinks for a few seconds, then answers out loud.</li>
+                </ol>
+                <div class="live" id="askLive"><div class="spinner"></div><span>Waiting for Sparky to connect (step 3).</span></div>
+            </div>
+
+            <!-- Help -->
+            <div class="step">
+                <div class="step-head"><span class="step-num">?</span><h2>If something goes wrong</h2></div>
+                <table>
+                    <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+                    <tbody>
+                        <tr><td>Sparky keeps looking for a network</td><td>Repeat step 3, and check the hotspot name and password.</td></tr>
+                        <tr><td>The set-up page does not open on the phone</td><td>Go to <strong>192.168.4.1</strong> in the phone's browser.</td></tr>
+                        <tr><td>Step 3 never turns green</td><td>Check the server address and device key were typed exactly; press Sparky's button 5 times quickly and enter them again.</td></tr>
+                        <tr><td>Sparky says it can't reach its server</td><td>Check the Start Sparky window is still open and the hotspot is on. The Server check above must be green.</td></tr>
+                        <tr><td>Sparky doesn't answer</td><td>Hold the button for the whole question, and let go when you finish.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pageOpened = Date.now();
+        let deviceId = null;      // the Sparky being set up
+        let connected = false;
+
+        function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+        function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+
+        async function getCsrfToken() {
+            const response = await fetch('/api/v1/csrf-token');
+            const data = await response.json();
+            return data.csrf_token;
+        }
+
+        // Server timestamps are UTC without a zone ("2026-11-18 10:31:06").
+        function parseUtc(ts) {
+            if (!ts) return null;
+            const iso = ts.includes('T') ? ts : ts.replace(' ', 'T');
+            const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso + 'Z');
+            return isNaN(d.getTime()) ? null : d;
+        }
+
+        function setCheck(id, state, text) {
+            const el = document.getElementById(id);
+            el.className = 'check ' + state;
+            el.querySelector('span').textContent = text;
+        }
+
+        function setLive(id, ok, text) {
+            const el = document.getElementById(id);
+            el.className = 'live' + (ok ? ' ok' : '');
+            el.querySelector('span').textContent = text;
+        }
+
+        function markStep(id, done) { document.getElementById(id).classList.toggle('done', done); }
+
+        function selectDevice(id, name, key) {
+            deviceId = id;
+            connected = false;
+            store('qsDeviceId', String(id));
+            store('qsDeviceName', name);
+            store('qsSelectedAt', String(Date.now()));
+            if (key) { store('qsKey', key); document.getElementById('fldKey').textContent = key; }
+            else if (!recall('qsKey') || recall('qsKeyFor') !== String(id)) {
+                document.getElementById('fldKey').textContent = 'The key you saved when "' + name + '" was registered';
+            }
+            if (key) store('qsKeyFor', String(id));
+            markStep('step2', true);
+            setCheck('chkDevice', 'wait', name + ': waiting for it to connect');
+            setLive('connectLive', false, 'Waiting for "' + name + '" to connect to the server...');
+            refresh();
+        }
+
+        async function refresh() {
+            let status;
+            try {
+                const r = await fetch('/admin/quick-start/status');
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                status = await r.json();
+            } catch (e) {
+                setCheck('chkServer', 'bad', 'Not responding');
+                return;
+            }
+
+            // Step 1: server reachable by devices
+            const srv = status.server;
+            if (srv.reachable_by_devices) {
+                const addr = srv.addresses[0];
+                setCheck('chkServer', 'ok', 'Running at ' + addr);
+                setLive('serverLive', true, 'The server is running. Sparky will use ' + addr + '.');
+                document.getElementById('fldServer').textContent = addr;
+                document.getElementById('serverWarn').style.display = 'none';
+                markStep('step1', true);
+            } else {
+                setCheck('chkServer', 'bad', 'Running, but Sparky cannot reach it');
+                setLive('serverLive', false, 'The server is running, but only for this laptop.');
+                document.getElementById('fldServer').textContent = 'http://192.168.137.1:8001';
+                document.getElementById('serverWarn').style.display = 'block';
+                markStep('step1', false);
+            }
+
+            setCheck('chkModel', status.ai_model.available ? 'ok' : 'bad',
+                status.ai_model.available ? (status.ai_model.model || 'Ready') : 'Not running: restart Start Sparky');
+
+            // Registered devices for step 2's list
+            const select = document.getElementById('existingDevice');
+            const active = status.devices.filter(d => !d.revoked);
+            const current = select.value;
+            select.innerHTML = '<option value="">Choose a registered Sparky...</option>' +
+                active.map(d => `<option value="${d.id}">${d.name.replace(/[<>&"]/g, '')}</option>`).join('');
+            select.value = deviceId ? String(deviceId) : current;
+
+            if (!deviceId) return;
+            const dev = status.devices.find(d => d.id === deviceId);
+            if (!dev) return;
+            const selectedAt = Number(recall('qsSelectedAt') || pageOpened);
+
+            // Step 3: the device has talked to the server since it was chosen here
+            const seen = parseUtc(dev.last_seen_at);
+            if (seen && seen.getTime() >= selectedAt - 5000) {
+                connected = true;
+                setCheck('chkDevice', 'ok', dev.name + ': connected');
+                setLive('connectLive', true, '"' + dev.name + '" is connected to the server.');
+                markStep('step3', true);
+                setLive('askLive', false, 'Waiting for the first question from "' + dev.name + '"...');
+            }
+
+            // Step 4: a question from this device since it was chosen here
+            if (connected) {
+                try {
+                    const r = await fetch('/admin/interaction-log?limit=1&device_id=' + deviceId);
+                    const log = await r.json();
+                    const last = (log.interactions || [])[0];
+                    const at = last && parseUtc(last.timestamp);
+                    if (at && at.getTime() >= selectedAt - 5000) {
+                        setLive('askLive', true, 'Sparky heard "' + last.question_text + '" and answered. Set-up is complete!');
+                        markStep('step4', true);
+                        setCheck('chkDevice', 'ok', dev.name + ': connected and answering');
+                    }
+                } catch (e) { /* try again on the next refresh */ }
+            }
+        }
+
+        document.getElementById('registerBtn').addEventListener('click', async () => {
+            const input = document.getElementById('deviceName');
+            const name = input.value.trim();
+            if (!name) { alert('Type a name for this Sparky first'); return; }
+            try {
+                const csrfToken = await getCsrfToken();
+                const r = await fetch('/admin/devices', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+                    body: JSON.stringify({ name }),
+                });
+                if (!r.ok) {
+                    const err = await r.json().catch(() => ({}));
+                    throw new Error(err.detail || 'HTTP ' + r.status);
+                }
+                const device = await r.json();
+                input.value = '';
+                selectDevice(device.id, device.name, device.api_key);
+                alert('Registered. Write the device key down or keep this page open: it is shown only once.');
+            } catch (e) {
+                alert('Could not register this Sparky: ' + e.message);
+            }
+        });
+
+        document.getElementById('existingDevice').addEventListener('change', (e) => {
+            const opt = e.target.selectedOptions[0];
+            if (opt && opt.value) selectDevice(Number(opt.value), opt.textContent, null);
+        });
+
+        // Copy buttons: the clipboard API needs a secure page, so fall back to selecting the text.
+        document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+            const el = document.getElementById(btn.dataset.copy);
+            const text = el.textContent;
+            try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+            catch (e) {
+                const range = document.createRange(); range.selectNodeContents(el);
+                const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+                try { document.execCommand('copy'); btn.textContent = 'Copied'; } catch (e2) { btn.textContent = 'Select and copy'; }
+            }
+            setTimeout(() => { btn.innerHTML = '<svg class="icon"><use href="#icon-copy"/></svg> Copy'; }, 2000);
+        }));
+
+        // Carry on where we left off after a page refresh.
+        const savedId = recall('qsDeviceId');
+        if (savedId) {
+            deviceId = Number(savedId);
+            if (recall('qsKeyFor') === savedId && recall('qsKey')) document.getElementById('fldKey').textContent = recall('qsKey');
+            markStep('step2', true);
+            setLive('connectLive', false, 'Waiting for "' + (recall('qsDeviceName') || 'Sparky') + '" to connect to the server...');
+        }
+        refresh();
+        setInterval(refresh, 3000);
+    </script>
+</body>
+</html>

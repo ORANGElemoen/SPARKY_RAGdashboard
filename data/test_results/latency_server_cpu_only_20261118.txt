@@ -1,0 +1,13 @@
+measure_latency.py --protocol 2, 2026-11-18 ~11:50, CPU only (Ollama num_gpu 0; Whisper, embeddings and Piper on CPU as always)
+  1.5 s to first sentence | heard  1.4 s | all  31.3 s | 5/5 sentences | 'Why is the sky blue?' -> 'why is the sky blue'
+  3.9 s to first sentence | heard  3.8 s | all  29.2 s | 5/5 sentences | 'How do plants make their own food?' -> 'how to plants make their own food'
+  3.4 s to first sentence | heard  3.2 s | all  20.4 s | 4/4 sentences | 'What is gravity?' -> 'What is gravity?'
+  3.1 s to first sentence | heard  3.0 s | all  34.9 s | 6/6 sentences | 'Why does the moon change shape?' -> 'why does the moon change shape'
+  4.2 s to first sentence | heard  4.1 s | all  23.4 s | 4/4 sentences | 'How many legs does a spider have?' -> 'how many links does a spider have'
+  3.8 s to first sentence | heard  3.6 s | all  20.8 s | 5/5 sentences | 'What is three times seven?' -> 'what is three times seven'
+  3.7 s to first sentence | heard  3.6 s | all  24.5 s | 5/5 sentences | 'Why do we need to drink water?' -> 'why do we need to drink water?'
+  3.7 s to first sentence | heard  3.6 s | all  26.8 s | 5/5 sentences | 'How does a rainbow form?' -> 'How does a rainbow form?'
+  3.7 s to first sentence | heard  3.6 s | all  21.2 s | 5/5 sentences | 'What makes thunder?' -> 'What makes thunder?'
+  3.8 s to first sentence | heard  3.7 s | all  26.0 s | 5/5 sentences | 'Can you tell me a fun fact about elephants?' -> 'Can you tell me a fun fact about elephants?'
+
+protocol 2 | 10 questions | first sentence: median 3.7 s, max 4.2 s | REQ-N-01 (<= 5.0 s): 10/10 pass | complete answers: 10/10

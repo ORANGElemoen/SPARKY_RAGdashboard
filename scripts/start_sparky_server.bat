@@ -6,6 +6,18 @@ rem It never listens on Ethernet or other Wi-Fi. The internet route goes through
 title Sparky server
 cd /d "%~dp0.."
 
+rem Sparky hears through the LAPTOP's microphone (core/services/relay_mic.py): its own INMP441 failed
+rem on 2026-11-25. Set USE_LAPTOP_MIC=0 once Sparky has a working microphone again. The Desktop shortcuts
+rem "Sparky laptop mic ON/OFF" switch it while the server runs.
+set "USE_LAPTOP_MIC=1"
+if "%USE_LAPTOP_MIC%"=="1" (
+    if not exist data mkdir data
+    type nul > data\laptop_mic.on
+) else (
+    if exist data\laptop_mic.on del data\laptop_mic.on
+)
+
+
 netstat -ano | findstr ":8001 " | findstr LISTENING >nul
 if not errorlevel 1 (
     start "Sparky" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0sparky_status.ps1"

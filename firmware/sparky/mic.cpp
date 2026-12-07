@@ -40,20 +40,25 @@ size_t micRecord(File& out, uint32_t maxMs, bool (*keepGoing)(), bool mulaw) {
   static int32_t frames[512];                      // 256 stereo frames
   static int16_t pcm[256];
   size_t got, samples = 0;
+  // The mic talks on one I2S slot; the other reads exact zeros (the board's pull-down on SD). Which slot
+  // "left" lands in differs between driver versions, so every 16 ms block simply uses the slot that has
+  // the sound. (Picking once from the first 64 ms failed when the mic was still waking up then, and
+  // remembering a pick failed when a wake-up burst landed on the empty slot: both gave silent questions.)
   i2s_start(I2S_NUM_0);
-  int64_t sumL = 0, sumR = 0;
-  for (int i = 0; i < 4; i++) {                    // first 64 ms: settle, and find the mic's slot
-    i2s_read(I2S_NUM_0, frames, sizeof(frames), &got, portMAX_DELAY);
-    for (size_t j = 0; j < got / 8; j++) {
-      sumL += abs(frames[2 * j] >> 16);
-      sumR += abs(frames[2 * j + 1] >> 16);
-    }
-  }
-  int slot = sumR > sumL ? 1 : 0;
-  uint32_t start = millis();
+  for (int i = 0; i < 4; i++) i2s_read(I2S_NUM_0, frames, sizeof(frames), &got, portMAX_DELAY);   // settle
+  uint32_t start = millis(), blocks = 0, rightBlocks = 0, silentBlocks = 0;
   while (millis() - start < maxMs && keepGoing()) {
     i2s_read(I2S_NUM_0, frames, sizeof(frames), &got, portMAX_DELAY);
     size_t n = got / 8;
+    int64_t sumL = 0, sumR = 0;
+    for (size_t j = 0; j < n; j++) {
+      sumL += abs(frames[2 * j] >> 16);
+      sumR += abs(frames[2 * j + 1] >> 16);
+    }
+    int slot = sumR > sumL ? 1 : 0;
+    blocks++;
+    rightBlocks += slot;
+    if (sumL == 0 && sumR == 0) silentBlocks++;
     for (size_t j = 0; j < n; j++) pcm[j] = constrain(frames[2 * j + slot] >> MIC_SHIFT, -32768, 32767);
     if (mulaw) {
       static uint8_t coded[256];
@@ -65,5 +70,7 @@ size_t micRecord(File& out, uint32_t maxMs, bool (*keepGoing)(), bool mulaw) {
     samples += n;
   }
   i2s_stop(I2S_NUM_0);
+  Serial.printf("[mic] %lu blocks: right slot in %lu, no data at all in %lu\n", (unsigned long)blocks,
+                (unsigned long)rightBlocks, (unsigned long)silentBlocks);
   return samples;
 }

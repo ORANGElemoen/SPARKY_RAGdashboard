@@ -47,6 +47,9 @@ This is safe while the server is running. It writes
 example to your Google Drive, and make a new one after changing documents,
 voice lines or faces.
 
+To give Sparky to someone else, add `--handover`: the zip then leaves out your own `.env`
+(Gemini API key) and `local_config.h` (your internet address). See [HANDOVER.md](HANDOVER.md).
+
 The zip holds the question log and uploaded files, so never commit it. The
 repository is public. `backups/` is gitignored for this reason.
 
@@ -92,7 +95,7 @@ repository is public. `backups/` is gitignored for this reason.
 `documents.file_path` in the database is an absolute path. If the repo is in a
 different folder on the new machine, answers still work because the text is in the
 database, but downloading an original PDF returns a 404. Restore to
-`C:\Users\chris\SPARKY_RAGdashboard` to avoid this, or upload the PDFs again.
+`C:\Users\steph\SPARKY_RAGdashboard` to avoid this, or upload the PDFs again.
 
 ## Reconnect internet access
 
